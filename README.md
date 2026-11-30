@@ -60,13 +60,8 @@ src/
 
 To connect a real backend/database, replace the functions in `services/` (each has a `TODO` marking where the API call goes).
 
-## Known Gaps
-
-- `Checkout/checkoutPage.jsx` is empty and has no route yet. Its sub-components exist.
-- `Shopcart/` is an older version of the cart and is not routed; `Cart/` is the active one.
-- Navbar links (`/new-arrivals`, `/men`, etc.) point to routes that don't exist yet.
-- `AddToCartHandle` / `addToFavHandle` in `Functionalities.js` are stubs (`setCart` / `setFav` are no-ops).
 
 ## Team
 
-Frontend split into three roles: UI Components, Page Development / Page Alignment, and Animation & Interactivity (GSAP).
+Frontend split into four roles: 3 of use takes 2 pages one takes figma + page and one is responsable of the data
+
