@@ -8,7 +8,6 @@ import CartPage from "./pages/Cart/CartPage";
 import ProductDetailsPage from "./pages/ProductDetails/ProductDetailsPage";
 import AllCollectionsPage from "./pages/ShopCollection/AllCollectionsPage";
 import OrderConfirmationPage from "./pages/orderconfirmation/Orderconfirmation";
-<<<<<<< HEAD
 import CheckoutPage from "./pages/Checkout/checkoutPage";
 
 export default function App() {
