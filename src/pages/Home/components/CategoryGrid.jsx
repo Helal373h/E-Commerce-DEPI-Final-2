@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import icon from "/src/assets/Home/grid/Icon.png"; 
-import shoe from "/src/assets/Home/grid/shoe.png"; 
-import man from "/src/assets/Home/grid/man.png"; 
-import woman from "/src/assets/Home/grid/woman.png"; 
-import accs from "/src/assets/Home//grid/accs.png"; 
+import shoeimg from "/src/assets/Home/grid/shoe.png"; 
+import manimg from "/src/assets/Home/grid/man.png"; 
+import womanimg from "/src/assets/Home/grid/woman.png"; 
+import accsimg from "/src/assets/Home//grid/accs.png"; 
 
 const categories = [
     {
@@ -11,7 +11,8 @@ const categories = [
         tag: "DIV 01",
         name: "MEN'S OUTERWEAR & HEAVY KNITS",
         text: "Weather-resistant shells, insulated liners, and merino waffle weaves",
-        image: man,
+        image: manimg,
+        route: "men",
         accent: true,
         size: "md:col-span-7 md:h-[481px]",
     },
@@ -20,7 +21,8 @@ const categories = [
         tag: "DIV 02",
         name: "WOMEN'S UTILITY & TAILORING",
         text: "Sculptural silhouettes, cropped bomber vests & cinched trousers",
-        image: woman,
+        image: womanimg,
+        route: "women",
         accent: false,
         size: "md:col-span-5 md:h-[481px]",
     },
@@ -29,7 +31,8 @@ const categories = [
         tag: "DIV 03",
         name: "FOOTWEAR & LUG BOOTS",
         text: "Vibram® treaded lug soles and waterproof calfskins",
-        image: accs,
+        image: accsimg,
+        route: "accs",
         accent: false,
         size: "md:col-span-5 md:h-[420px]",
     },
@@ -38,7 +41,8 @@ const categories = [
         tag: "DIV 04",
         name: "ACCESSORIES & MODULAR BAGS",
         text: "Fidlock® magnetic crossbody rigs, eyewear, and technical balaclavas",
-        image: shoe,
+        image: shoeimg,
+        route: "shoe",
         accent: true,
         size: "md:col-span-7 md:h-[420px]",
     },
@@ -55,7 +59,7 @@ export default function CategoryGrid() {
             result.push(
                 <Link
                     key={c.id}
-                    to="/collections"
+                    to={`/${c.route}`}
                     className={`relative col-span-1 h-[360px] overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 ${c.size}`}
                 >
                     <img

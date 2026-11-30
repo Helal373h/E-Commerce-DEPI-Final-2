@@ -89,10 +89,19 @@ const CartPage = () => {
     0
   );
 
+ 
   const handleCheckout = () => {
-    // TODO: ربط التوجيه لصفحة الـ Checkout لما زميلك يخلصها
-    navigate("/checkout");
+    navigate("/checkout", {
+      state: {
+        items,
+        appliedCoupon,
+        subtotal,
+        taxRate,
+        vaultRef,
+      },
+    });
   };
+
 
   return (
     <div className="min-h-screen bg-[#f8f9fb] flex flex-col">

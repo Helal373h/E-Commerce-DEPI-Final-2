@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import saleImage from "/src/assets/Home/sale.jpg"; 
 
 const sale = {
@@ -11,15 +12,38 @@ const sale = {
     vaultText: "Tier 1 discount tiers expire when inventory counter reaches zero.",
 };
 
-// Mock countdown values (static)
-const countdown = [
-    { label: "DAYS", value: "02" },
-    { label: "HOURS", value: "14" },
-    { label: "MINS", value: "38" },
-    { label: "SECS", value: "40" },
-];
+// Countdown length: 2 days, 14 hours, 38 minutes, 40 seconds
+const DURATION = 2 * 86400 + 14 * 3600 + 38 * 60 + 40;
+
+function pad(n) {
+    return String(n).padStart(2, "0");
+}
 
 export default function SaleBanner() {
+    const [timeLeft, setTimeLeft] = useState(DURATION);
+
+    useEffect(function () {
+        const end = Date.now() + DURATION * 1000;
+
+        function tick() {
+            const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+            setTimeLeft(left);
+            if (left === 0) clearInterval(timer);
+        }
+
+        const timer = setInterval(tick, 1000);
+
+        return function () {
+            clearInterval(timer);
+        };
+    }, []);
+
+    const countdown = [
+        { label: "DAYS", value: pad(Math.floor(timeLeft / 86400)) },
+        { label: "HOURS", value: pad(Math.floor((timeLeft % 86400) / 3600)) },
+        { label: "MINS", value: pad(Math.floor((timeLeft % 3600) / 60)) },
+        { label: "SECS", value: pad(timeLeft % 60) },
+    ];
 
     function displayCountdown() {
         const result = [];
@@ -57,7 +81,7 @@ export default function SaleBanner() {
 
     return (
         <section className="mx-auto w-full max-w-[1440px] px-5 py-16 font-figtree md:px-10">
-            <div className="grid min-h-[528px] grid-cols-[7fr_5fr] overflow-hidden rounded-[20px] border border-slate-200 bg-white max-md:grid-cols-1">
+            <div className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-slate-200 bg-white lg:min-h-[528px] lg:grid-cols-[7fr_5fr]">
 
                 {/* Text side */}
                 <div className="flex flex-col justify-center p-10 max-sm:p-6">
@@ -94,14 +118,14 @@ export default function SaleBanner() {
                 </div>
 
                 {/* Image side */}
-                <div className="relative">
+                <div className="relative h-[320px] sm:h-[440px] lg:h-auto">
                     <img
                         src={saleImage}
                         alt="Archive sale"
                         className="absolute inset-0 h-full w-full object-cover object-center"
                     />
 
-                    <div className="absolute right-6 bottom-6 w-[320px]  rounded-xl border border-slate-200 bg-white p-4">
+                    <div className="absolute inset-x-3 bottom-3 rounded-xl sm:left-auto sm:right-6 sm:bottom-6 sm:w-[320px] border border-slate-200 bg-white p-4">
                         <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-blue-600">
                             {sale.vaultTitle}
                         </p>
