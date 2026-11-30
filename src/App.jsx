@@ -38,7 +38,7 @@ export default function App() {
     </Routes>
   );
 }
-=======
+
 import CheckOutPage from "./pages/Checkout/checkoutPage";
 
 export default function App() {
@@ -66,4 +66,3 @@ export default function App() {
         </Routes>
     );
 }
->>>>>>> 55c8dbc2648a6f85c5dec491fa1e05e1acaca985
