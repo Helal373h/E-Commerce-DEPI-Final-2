@@ -6,7 +6,7 @@ import {
 import placeholderImg from "/src/assets/placeholder0.png";
 import { formatPrice } from "../Shopcart/functions";
 
-const products = [
+const PRODUCTS = [
     {
         category: "OUTERWEAR // M-01",
         name: "VORTEX TECHNICAL STORM PARKA",
@@ -390,19 +390,21 @@ export default function AllCollectionsPage() {
     // Vars
     //
 
+    const [products, setProducts] = useState(PRODUCTS);
     const [searchFilters, setSearchFilters] = useState([
         {
             id: "category",
             filterName: "CATEGORY",
             type: "radio-group",
-            selectedValue: "any", // Default to no filter
+            selectedValue: "any",
             options: [
                 { value: "any", label: "Any Category" },
-                { value: "outerwear", label: "Outerwear" },
-                { value: "tops", label: "Tops & Hoodies" },
-                { value: "pants", label: "Pants & Cargo" },
-                { value: "footwear", label: "Footwear" },
-                { value: "accessories", label: "Accessories" },
+                { value: "OUTERWEAR", label: "Outerwear" },
+                { value: "TOPS", label: "Tops & Hoodies" },
+                { value: "PANTS", label: "Pants & Cargo" },
+                { value: "FOOTWEAR", label: "Footwear" },
+                { value: "ACCESSORY", label: "Accessories" },
+                { value: "VESTS", label: "Vests" },
             ],
         },
         {
@@ -413,12 +415,12 @@ export default function AllCollectionsPage() {
             rightText: "Standard Fit",
             options: [
                 { value: "any", label: "Any Size" },
-                { value: "XS", label: "XS" },
-                { value: "S", label: "S" },
-                { value: "M", label: "M" },
-                { value: "L", label: "L" },
-                { value: "XL", label: "XL" },
-                { value: "XXL", label: "XXL" },
+                { value: "xs", label: "XS" },
+                { value: "s", label: "S" },
+                { value: "m", label: "M" },
+                { value: "l", label: "L" },
+                { value: "xl", label: "XL" },
+                { value: "xxl", label: "XXL" },
             ],
         },
         {
@@ -428,15 +430,16 @@ export default function AllCollectionsPage() {
             selectedValue: "any",
             options: [
                 { value: "any", label: "Any Color" },
-                { value: "white", label: "White" },
-                { value: "gray", label: "Gray" },
-                { value: "lime", label: "Lime" },
-                { value: "blue", label: "Blue" },
-                { value: "dark", label: "Dark" },
-                { value: "black", label: "Black" },
+                { value: "#0f172a", label: "Midnight Navy" },
+                { value: "#475569", label: "Slate Gray" },
+                { value: "#171717", label: "Near Black" },
+                { value: "#111827", label: "Charcoal" },
+                { value: "#262626", label: "Graphite" },
+                { value: "#525252", label: "Mid Gray" },
+                { value: "#374151", label: "Steel Gray" },
+                { value: "#d4d4d4", label: "Light Gray" },
             ],
         },
-
         {
             id: "material",
             filterName: "MATERIAL MATRIX",
@@ -444,10 +447,14 @@ export default function AllCollectionsPage() {
             selectedValue: "any",
             options: [
                 { value: "any", label: "Any Material" },
-                { value: "goretex", label: "GORE-TEX® 3L Pro" },
-                { value: "cotton", label: "Organic Heavy Cotton (480 GSM)" },
-                { value: "nylon", label: "Recycled Ripstop Nylon" },
-                { value: "cordura", label: "Cordura® Ballistic 1000D" },
+                { value: "GORE-TEX® PRO", label: "GORE-TEX® PRO" },
+                { value: "LOOPBACK TERRY", label: "Loopback Terry" },
+                { value: "CORDURA® STRETCH", label: "Cordura® Stretch" },
+                { value: "CORDURA® 500D", label: "Cordura® 500D" },
+                { value: "VIBRAM® MEGAGRIP", label: "Vibram® Megagrip" },
+                { value: "PRIMALOFT®", label: "Primaloft®" },
+                { value: "X-PAC® VX21", label: "X-Pac® VX21" },
+                { value: "TECHNICAL WOOL", label: "Technical Wool" },
             ],
         },
         {
@@ -457,8 +464,8 @@ export default function AllCollectionsPage() {
             selectedValue: "any",
             options: [
                 { value: "any", label: "Any Availability" },
-                { value: "inStock", label: "In-Stock Only" },
-                { value: "archived", label: "Archived / Sale Silhouettes" },
+                { value: "fullPrice", label: "Full Price Only" },
+                { value: "onSale", label: "On Sale Only" },
             ],
         },
     ]);
@@ -476,6 +483,12 @@ export default function AllCollectionsPage() {
     useEffect(() => {
         console.clear();
         console.log(searchFilters);
+        handleFilterChange(
+            PRODUCTS,
+            setProducts,
+            searchFilters,
+            setCurrentPage,
+        );
     }, [searchFilters]);
     //
     // Component
@@ -674,6 +687,7 @@ function handlePageChange(
 ) {
     setCurrentPage(pageNum);
     setPageIndex((prev) => pageSize * (pageNum - 1));
+    window.scrollTo(0, 0);
 }
 
 function getPageSize(pageNumber, productsLength, pageSize) {
@@ -712,4 +726,69 @@ function handleRemoveFilter(Removedfilter, setSearchFilters) {
             return { ...filter };
         }),
     );
+}
+
+function handleFilterChange(
+    products,
+    setProducts,
+    activeFilters,
+    setCurrentPage,
+) {
+    const source = Array.isArray(products) ? products : [];
+    const filters = Array.isArray(activeFilters) ? activeFilters : [];
+
+    const activeFiltersList = filters.filter(
+        (f) =>
+            f &&
+            f.selectedValue !== undefined &&
+            f.selectedValue !== null &&
+            f.selectedValue !== "any",
+    );
+
+    const filteredProducts =
+        activeFiltersList.length === 0
+            ? source.slice()
+            : source.filter((product) =>
+                  activeFiltersList.every((filter) => {
+                      const value = filter.selectedValue;
+
+                      switch (filter.id) {
+                          case "category":
+                              return (
+                                  String(product.category || "").split(
+                                      " // ",
+                                  )[0] === value
+                              );
+
+                          case "sizeFit":
+                              return (
+                                  Array.isArray(product.sizes) &&
+                                  product.sizes.includes(value)
+                              );
+
+                          case "palette":
+                              return (
+                                  Array.isArray(product.colors) &&
+                                  product.colors.includes(value)
+                              );
+
+                          case "material":
+                              return product.material === value;
+
+                          case "toggles":
+                              if (value === "onSale")
+                                  return product.oldPrice !== undefined;
+                              if (value === "fullPrice")
+                                  return product.oldPrice === undefined;
+                              return true;
+
+                          default:
+                              return true;
+                      }
+                  }),
+              );
+
+    if (typeof setProducts === "function") setProducts(filteredProducts);
+    setCurrentPage(1);
+    return filteredProducts;
 }
