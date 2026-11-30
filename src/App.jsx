@@ -38,7 +38,3 @@ export default function App() {
     </Routes>
   );
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> 6b10733 (edit some logic)
