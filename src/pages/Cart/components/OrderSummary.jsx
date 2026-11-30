@@ -1,4 +1,3 @@
-// src/pages/Cart/components/OrderSummary.jsx
 import React, { useState } from "react";
 
 const OrderSummary = ({
@@ -38,69 +37,64 @@ const OrderSummary = ({
   };
 
   return (
-    <div className="space-y-4">
-      {/* الكارت الرئيسي لملخص الطلب */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        {/* الشريط الأزرق العلوي */}
-        <div className="h-1.5 w-full bg-[#2563eb]" />
+    <div className="space-y-5">
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div className="h-2 w-full bg-[#2563eb]" />
 
-        <div className="p-6">
-          {/* العنوان ورقم المرجع */}
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-base font-extrabold tracking-tight text-slate-900 uppercase">
+        <div className="p-7 sm:p-8">
+          <div className="flex items-center justify-between mb-7">
+            <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 uppercase">
               ORDER SUMMARY
             </h2>
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-xs font-mono text-slate-400">
               VAULT REF: {vaultRef}
             </span>
           </div>
 
-          {/* تفاصيل الحساب */}
-          <div className="space-y-3 text-xs">
-            <div className="flex items-center justify-between text-slate-500">
+          <div className="space-y-4 text-sm sm:text-base">
+            <div className="flex items-center justify-between text-slate-600">
               <span>Subtotal ({totalPieces} pieces)</span>
               <span className="font-bold text-slate-900">
                 ${subtotal.toFixed(2)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between text-slate-500">
-              <span className="flex items-center gap-1">
+            <div className="flex items-center justify-between text-slate-600">
+              <span className="flex items-center gap-1.5">
                 Estimated Shipping
                 <span
-                  className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-slate-300 text-[9px] text-slate-400"
+                  className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-slate-300 text-[10px] text-slate-400"
                   title="Complimentary carbon-neutral shipping"
                 >
                   ?
                 </span>
               </span>
-              <span className="font-bold text-[#16a34a] bg-emerald-50 px-2 py-0.5 rounded text-[11px]">
+              <span className="font-bold text-[#16a34a] bg-emerald-50 px-2.5 py-1 rounded-md text-xs sm:text-sm">
                 FREE ($0.00)
               </span>
             </div>
 
-            <div className="flex items-center justify-between text-slate-500">
+            <div className="flex items-center justify-between text-slate-600">
               <span>Estimated Sales Tax ({Math.round(taxRate * 100)}%)</span>
               <span className="font-bold text-slate-900">
                 ${estimatedTax.toFixed(2)}
               </span>
             </div>
 
-            {/* شارة الكوبون المطبق */}
             {appliedCoupon && (
-              <div className="flex items-center justify-between bg-blue-50/70 border border-dashed border-blue-300 rounded-lg px-3 py-2 text-[#2563eb]">
-                <div className="flex items-center gap-1.5 font-bold text-[11px]">
+              <div className="flex items-center justify-between bg-blue-50/80 border border-dashed border-blue-300 rounded-xl px-4 py-3 text-[#2563eb]">
+                <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
                   <span>🏷️</span>
                   <span>{appliedCoupon.label}</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="font-extrabold">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-extrabold text-sm sm:text-base">
                     -${discountAmount.toFixed(2)}
                   </span>
                   <button
                     type="button"
                     onClick={onRemoveCoupon}
-                    className="text-blue-400 hover:text-red-500 text-xs cursor-pointer"
+                    className="text-blue-400 hover:text-red-500 text-sm cursor-pointer p-0.5"
                     title="Remove coupon"
                   >
                     ✕
@@ -110,101 +104,97 @@ const OrderSummary = ({
             )}
           </div>
 
-          <hr className="my-5 border-slate-100" />
+          <hr className="my-6 border-slate-100" />
 
-          {/* Accordion إدخال كود خصم */}
           <div>
             <button
               type="button"
               onClick={() => setShowPromoInput((prev) => !prev)}
-              className="w-full flex items-center justify-between text-[11px] font-bold tracking-wider uppercase text-slate-700 hover:text-slate-900 cursor-pointer"
+              className="w-full flex items-center justify-between text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-700 hover:text-slate-900 cursor-pointer"
             >
               <span>HAVE AN ACCESS CODE / GIFT CARD?</span>
-              <span className="text-slate-400 text-xs">
+              <span className="text-slate-400 text-sm">
                 {showPromoInput ? "▴" : "▾"}
               </span>
             </button>
 
             {showPromoInput && (
-              <form onSubmit={handlePromoSubmit} className="mt-3 space-y-2">
-                <div className="flex gap-2">
+              <form onSubmit={handlePromoSubmit} className="mt-4 space-y-2.5">
+                <div className="flex gap-2.5">
                   <input
                     type="text"
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
                     placeholder="Enter code (e.g. NOVA24)"
-                    className="flex-1 text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#2563eb] uppercase"
+                    className="flex-1 text-sm border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2563eb] uppercase"
                   />
                   <button
                     type="submit"
                     disabled={applying}
-                    className="bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold uppercase px-3.5 py-2 rounded-lg cursor-pointer disabled:opacity-50"
+                    className="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold uppercase px-4 py-2.5 rounded-xl cursor-pointer disabled:opacity-50"
                   >
                     {applying ? "..." : "APPLY"}
                   </button>
                 </div>
                 {promoError && (
-                  <p className="text-[11px] text-red-500">{promoError}</p>
+                  <p className="text-xs text-red-500">{promoError}</p>
                 )}
               </form>
             )}
           </div>
 
-          <hr className="my-5 border-slate-100" />
+          <hr className="my-6 border-slate-100" />
 
-          {/* الإجمالي النهائي */}
-          <div className="flex items-end justify-between mb-6">
+          <div className="flex items-end justify-between mb-7">
             <div>
-              <p className="text-xs font-extrabold tracking-wide text-slate-900 uppercase">
+              <p className="text-sm sm:text-base font-extrabold tracking-wide text-slate-900 uppercase">
                 TOTAL ALLOCATION
               </p>
-              <p className="text-[10px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-1">
                 Includes duty and standard duties
               </p>
             </div>
             <div className="text-right">
-              <p className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
                 ${totalAllocation.toFixed(2)}
               </p>
-              <p className="text-[10px] font-semibold text-slate-400 uppercase">
+              <p className="text-xs font-semibold text-slate-400 uppercase mt-0.5">
                 USD NET
               </p>
             </div>
           </div>
 
-          {/* زرار إتمام الطلب */}
           <button
             type="button"
             onClick={onCheckout}
             disabled={totalPieces === 0}
-            className="w-full bg-[#2563eb] hover:bg-blue-700 disabled:bg-slate-300 text-white font-bold text-xs tracking-wider uppercase py-3.5 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full bg-[#2563eb] hover:bg-blue-700 disabled:bg-slate-300 text-white font-bold text-sm sm:text-base tracking-wider uppercase py-4 px-5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer"
           >
             <span>🔒</span>
             <span>PROCEED TO CHECKOUT</span>
             <span>→</span>
           </button>
 
-          {/* شارات الأمان السفلية */}
-          <div className="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-slate-100 text-center">
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-[#2563eb] text-sm">🛡️</span>
-              <span className="text-[9px] font-bold text-slate-400 leading-tight uppercase">
+          <div className="grid grid-cols-3 gap-3 mt-7 pt-6 border-t border-slate-100 text-center">
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="text-[#2563eb] text-base">🛡️</span>
+              <span className="text-[11px] font-bold text-slate-500 leading-tight uppercase">
                 256-BIT SSL
                 <br />
                 ENCRYPTED
               </span>
             </div>
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-[#2563eb] text-sm">↻</span>
-              <span className="text-[9px] font-bold text-slate-400 leading-tight uppercase">
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="text-[#2563eb] text-base">↻</span>
+              <span className="text-[11px] font-bold text-slate-500 leading-tight uppercase">
                 30-DAY FREE
                 <br />
                 RETURNS
               </span>
             </div>
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-[#2563eb] text-sm">🏅</span>
-              <span className="text-[9px] font-bold text-slate-400 leading-tight uppercase">
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="text-[#2563eb] text-base">🏅</span>
+              <span className="text-[11px] font-bold text-slate-500 leading-tight uppercase">
                 100% AUTHENTIC
                 <br />
                 VERIFIED
@@ -214,9 +204,8 @@ const OrderSummary = ({
         </div>
       </div>
 
-      {/* بانر تنبيه الحجز أسفل الملخص */}
-      <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 flex items-start gap-2.5 text-[11px] text-slate-600 leading-relaxed">
-        <span className="text-[#2563eb] mt-0.5">⚡</span>
+      <div className="bg-blue-50/80 border border-blue-100 rounded-xl p-4 flex items-start gap-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <span className="text-[#2563eb] mt-0.5 text-base">⚡</span>
         <p>
           High volume capsule drop pieces are reserved for 15 minutes. Dispatch
           begins within 24h with carbon-neutral transit.

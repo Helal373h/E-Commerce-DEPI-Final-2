@@ -1,4 +1,3 @@
-// src/pages/Cart/CartPage.jsx
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar";
@@ -19,7 +18,7 @@ const CartPage = () => {
   useEffect(() => {
     const fetchCart = async () => {
       const data = await getCartData();
-      setItems(data.items);
+      setItems([]);
       setRecommendations(data.recommendations);
       setVaultRef(data.vaultRef);
       setTaxRate(data.taxRate);
@@ -29,7 +28,6 @@ const CartPage = () => {
     fetchCart();
   }, []);
 
-  // تعديل كمية منتج
   const handleUpdateQuantity = (id, newQty) => {
     if (newQty < 1) return;
     setItems((prev) =>
@@ -37,12 +35,10 @@ const CartPage = () => {
     );
   };
 
-  // حذف منتج من السلة
   const handleRemoveItem = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  // إضافة منتج مقترح إلى السلة
   const handleQuickAdd = (product) => {
     setItems((prev) => {
       const existing = prev.find((item) => item.id === product.id);
@@ -73,7 +69,6 @@ const CartPage = () => {
     });
   };
 
-  // تطبيق كوبون خصم
   const handleApplyCoupon = async (code) => {
     const res = await validatePromoCode(code);
     if (res.valid) {
@@ -82,14 +77,12 @@ const CartPage = () => {
     return res;
   };
 
-  // الحسابات الكلية
   const totalPieces = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
- 
   const handleCheckout = () => {
     navigate("/checkout", {
       state: {
@@ -102,62 +95,54 @@ const CartPage = () => {
     });
   };
 
-
   return (
     <div className="min-h-screen bg-[#f8f9fb] flex flex-col">
-     
-
-      {/* المحتوى الرئيسي */}
-      <main className="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-        {/* عنوان الصفحة */}
-        <div className="mb-8">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 uppercase">
+      <main className="relative z-10 flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-14 py-10 lg:py-14">
+        <div className="mb-10">
+          <div className="flex items-center gap-4">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 uppercase">
               SHOPPING BAG
             </h1>
-            <span className="text-[11px] font-bold tracking-wider uppercase text-[#2563eb] bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-md">
+            <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#2563eb] bg-blue-50 border border-blue-200 px-3 py-1 rounded-lg">
               [{totalPieces} {totalPieces === 1 ? "ITEM" : "ITEMS"}]
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-sm sm:text-base text-slate-500 mt-2">
             Review drop selections prior to vault checkout reservation.
           </p>
         </div>
 
         {loading ? (
-          <div className="py-20 text-center text-sm text-slate-400">
+          <div className="py-24 text-center text-base font-medium text-slate-400">
             Loading vault bag...
           </div>
         ) : (
           <>
-            {/* تقسيمة العمودين: المنتجات على الشمال + ملخص الطلب على اليمين */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* عمود المنتجات */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
               <div className="lg:col-span-8">
-                {/* عناوين الجدول على الديسكتوب */}
-                <div className="hidden sm:grid grid-cols-12 text-[10px] font-bold tracking-widest uppercase text-slate-400 px-2 mb-3">
-                  <div className="col-span-7">PRICE SPECIFICATION</div>
+                <div className="hidden sm:grid grid-cols-12 gap-4 items-center text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-400 px-6 border border-transparent mb-4">
+                  <div className="col-span-6">PIECE SPECIFICATION</div>
                   <div className="col-span-3 text-center">ALLOCATION</div>
-                  <div className="col-span-2 text-right">SUBTOTAL</div>
+                  <div className="col-span-3 text-right">SUBTOTAL</div>
                 </div>
 
                 {items.length === 0 ? (
-                  <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center">
-                    <p className="text-sm font-bold text-slate-700 mb-2">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                    <p className="text-lg font-bold text-slate-700 mb-2">
                       Your shopping bag is currently empty.
                     </p>
-                    <p className="text-xs text-slate-400 mb-5">
+                    <p className="text-sm text-slate-400 mb-6">
                       Add items from our modular recommendations below or browse the collection.
                     </p>
                     <Link
                       to="/"
-                      className="inline-block bg-slate-900 text-white text-xs font-bold uppercase px-5 py-2.5 rounded-xl"
+                      className="inline-block bg-slate-900 text-white text-sm font-bold uppercase px-6 py-3 rounded-xl hover:bg-slate-800 transition-colors"
                     >
                       EXPLORE DROPS
                     </Link>
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     {items.map((item) => (
                       <CartItemCard
                         key={item.id}
@@ -169,20 +154,18 @@ const CartPage = () => {
                   </div>
                 )}
 
-                {/* رابط العودة للتسوق */}
-                <div className="mt-6">
+                <div className="mt-8">
                   <Link
                     to="/"
-                    className="inline-flex items-center gap-2 text-[11px] font-extrabold tracking-wider uppercase text-slate-700 hover:text-[#2563eb] transition-colors"
+                    className="inline-flex items-center gap-2.5 text-sm font-extrabold tracking-wider uppercase text-slate-700 hover:text-[#2563eb] transition-colors"
                   >
-                    <span>←</span>
+                    <span className="text-lg">←</span>
                     <span>CONTINUE SHOPPING</span>
                   </Link>
                 </div>
               </div>
 
-              {/* عمود ملخص الطلب */}
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-4 lg:sticky lg:top-8">
                 <OrderSummary
                   vaultRef={vaultRef}
                   totalPieces={totalPieces}
@@ -196,7 +179,6 @@ const CartPage = () => {
               </div>
             </div>
 
-            {/* سكشن المنتجات المقترحة بالأسفل */}
             <PairsWellWith
               products={recommendations}
               onQuickAdd={handleQuickAdd}
