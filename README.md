@@ -52,13 +52,8 @@ src/
 └── assets/                    # images and icons, grouped per page
 ```
 
-## Mock Data
 
-- **Auth** (`services/authService.js`): any email with a password of 6+ characters logs in. Returns a fake token.
-- **Cart** (`services/cartService.js`): seeded with 3 items and 3 recommendations. Cart state is persisted in `localStorage` (`urbanova-cart`).
-- **Coupons**: `NOVA24` (10% off), `URBAN15` (15% off). Tax rate is 8%.
 
-To connect a real backend/database, replace the functions in `services/` (each has a `TODO` marking where the API call goes).
 
 
 ## Team
