@@ -5,6 +5,21 @@ import {
 } from "../../services/Functionalities";
 import placeholderImg from "/src/assets/placeholder0.png";
 import { formatPrice } from "../Shopcart/functions";
+import { Link } from "react-router-dom";
+
+/*
+// lines to edit on adding data  
+    Products const below (line 16)
+    ProductCard (line299)
+    search for others  if found write them here
+*/
+
+
+
+
+// 
+// Consts
+// 
 
 const PRODUCTS = [
     {
@@ -287,15 +302,19 @@ function FilterSidebar({ filters, setFilters }) {
         </aside>
     );
 }
+
+// change to variable in Link after adding data
 function ProductCard({ product }) {
     return (
         <article className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="relative">
-                <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full max-h-100 object-center object-cover"
-                />
+                <Link to={"/product"}>
+                    <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full max-h-100 object-center object-cover"
+                    />
+                </Link>
                 <span className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-[17px] leading-none text-slate-500">
                     <svg
                         onClick={() => {
