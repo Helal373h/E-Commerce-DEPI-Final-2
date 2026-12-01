@@ -104,12 +104,13 @@ export default function SaleBanner() {
                     </div>
 
                     <div className="mt-4 flex items-center gap-4 max-sm:flex-col max-sm:items-start">
-                        <button
-                            type="button"
-                            className="h-12 w-[262px] items-center rounded-xl bg-blue-600 text-[12px] font-extrabold tracking-[0.1em] text-white"
-                        >
-                            {sale.buttonLabel} ⚡
-                        </button>
+                <button
+                    type="button"
+                    
+                    className="h-12 w-[262px] rounded-xl bg-blue-600 text-[12px] font-extrabold tracking-[0.1em] text-white transition-colors hover:bg-blue-700"
+                >
+                    {sale.buttonLabel} ⚡
+                </button>
 
                         <span className="text-[11px] text-slate-400">
                             {sale.note}
