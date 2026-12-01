@@ -1177,7 +1177,7 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS }) {
                     .join("\n");
             };
             alert(
-                `please fill all the input fields \n empty fields are : ${getMissingFieldsString}`,
+                `please fill all the input fields \n empty fields are : ${getMissingFieldsString()}`,
             );
             console.log(userData);
         }
