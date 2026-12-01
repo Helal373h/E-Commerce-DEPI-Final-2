@@ -5,9 +5,9 @@ const PairsWellWith = ({ products = [], onQuickAdd }) => {
   const navigate = useNavigate();
   const [addedId, setAddedId] = useState(null);
 
-  const handleOpenProduct = (product) => {
-    navigate("/product", { state: { product } });
-  };
+const handleOpenProduct = (product) => {
+    navigate(`/product/${product.id}`);
+};
 
   const handleAddClick = (product) => {
     onQuickAdd(product);

@@ -1,51 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import placeholder0 from "/src/assets/Shopcart/placeholder0.png";
+import { products } from "../../../data/products";
 
-const pairings = [
-    {
-        id: 1,
-        name: "AERO MODULAR CARGO TROUSER",
-        price: "$220",
-        category: "PANTS // SS25",
-        tag: "IN STOCK",
-    },
-    {
-        id: 2,
-        name: "STRATA HYPER-TRACTION SHOE",
-        price: "$295",
-        category: "FOOTWEAR // LAB",
-        tag: "LIMITED DROP",
-    },
-    {
-        id: 3,
-        name: "ECHO DISTORTION HEAVY TEE",
-        price: "$95",
-        category: "TOPS // 300GSM",
-        tag: "ORGANIC COTTON",
-    },
-    {
-        id: 4,
-        name: "VECTOR MODULAR HOLSTER SLING",
-        price: "$140",
-        category: "ACCESSORIES // GEAR",
-        tag: "FIDLOCK® SPEC",
-    },
-    {
-        id: 5,
-        name: "TACTICAL OVERSIZED JACKET",
-        price: "$340",
-        category: "OUTERWEAR // SS25",
-        tag: "NEW ARRIVAL",
-    },
-    {
-        id: 6,
-        name: "URBAN TECH CARGO SHORTS",
-        price: "$180",
-        category: "BOTTOMS // TECH",
-        tag: "LIMITED DROP",
-    },
-];
 
 const VISIBLE = 4;
 
@@ -53,7 +9,7 @@ export default function CuratedPairings() {
     const [start, setStart] = useState(0);
 
     const canPrev = start > 0;
-    const canNext = start + VISIBLE < pairings.length;
+    const canNext = start + VISIBLE < products.length;
 
     function handlePrev() {
         if (canPrev) {
@@ -67,13 +23,12 @@ export default function CuratedPairings() {
         }
     }
 
-    const end = Math.min(start + VISIBLE, pairings.length);
-
+    const end = Math.min(start + VISIBLE, products.length);
     function displayPairings() {
         const result = [];
 
         for (let i = start; i < end; i++) {
-            const item = pairings[i];
+            const item = products[i];
 
             result.push(
                 <Link
@@ -84,8 +39,8 @@ export default function CuratedPairings() {
                     {/* Product Image */}
                     <div className="relative">
                         <img
-                            src={placeholder0}
-                            alt={item.name || "Product"}
+                            src={item.gallery[0].image}
+                            alt={item.name}
                             className="aspect-[3/4] w-full object-cover"
                         />
 
