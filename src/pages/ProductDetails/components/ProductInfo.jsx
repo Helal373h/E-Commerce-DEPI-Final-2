@@ -1,79 +1,8 @@
 import { useState } from "react";
 
-const product = {
-    brand: "URBANOVA LAB",
-    edition: "SS25 EDITION",
-    lotNumber: "AX-990",
 
-    name: "VEKTOR ASYMMETRIC MODULAR SHELL PARKA",
-
-    price: 380,
-    currency: "USD",
-
-    shippingLabel: "COMPLIMENTARY EXPRESS DUTY-PAID",
-
-    colors: [
-        {
-            id: 1,
-            name: "Onyx Black",
-            description: "Acid Reflective",
-            className: "bg-slate-900",
-        },
-        {
-            id: 2,
-            name: "Ghost Bone",
-            description: "Off White",
-            className: "bg-slate-200",
-        },
-        {
-            id: 3,
-            name: "Forest",
-            description: "Deep Green",
-            className: "bg-emerald-900",
-        },
-    ],
-
-    colorLabel: "COLOR",
-    colorCount: 3,
-
-    sizeLabel: "SELECT SIZE (GENDER-NEUTRAL)",
-
-    sizes: [
-        { name: "S", available: true },
-        { name: "M", available: true },
-        { name: "L", available: true },
-        { name: "XL", available: false },
-    ],
-
-    sizeGuideLabel: "Size Guide",
-
-    quantity: 1,
-    minQuantity: 1,
-    maxQuantity: 10,
-
-    addToCartLabel: "ADD TO CART",
-
-    perks: [
-        {
-            id: 1,
-            title: "GLOBAL EXPRESS",
-            text: "DHL On-Demand 2–4",
-        },
-        {
-            id: 2,
-            title: "30-DAY RETURNS",
-            text: "Prepaid return label",
-        },
-        {
-            id: 3,
-            title: "CARBON NEUTRAL",
-            text: "100% recycled fabric",
-        },
-    ],
-};
-
-export default function ProductInfo() {
-    const [selectedColorId, setSelectedColorId] = useState(1);
+export default function ProductInfo({product}) {
+    const [selectedColorId, setSelectedColorId] = useState(product.colors[0].id);
 
     let selectedColor = product.colors[0];
 
@@ -152,7 +81,7 @@ export default function ProductInfo() {
         return result;
     }
 
-    const [quantity, setQuantity] = useState(1);
+    const [quantity, setQuantity] = useState(product.minQuantity);
 
 
     function displayPerks() {

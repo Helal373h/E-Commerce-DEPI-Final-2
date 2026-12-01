@@ -1,37 +1,16 @@
 import { useState } from "react";
 import placeholder0 from "/src/assets/Shopcart/placeholder0.png";
 
-const thumbs = [
-    {
-        id: 1,
-        image: placeholder0,
-        label: "Front View",
-    },
-    {
-        id: 2,
-        image: placeholder0,
-        label: "Back View",
-    },
-    {
-        id: 3,
-        image: placeholder0,
-        label: "Side View",
-    },
-    {
-        id: 4,
-        image: placeholder0,
-        label: "Detail View",
-    },
-];
 
-export default function ProductGallery() {
+
+export default function ProductGallery({ product }) {
     const [selectedId, setSelectedId] = useState(1);
 
-    let selectedThumb = thumbs[0];
+    let selectedThumb = product.gallery[0];
 
-    for (let i = 0; i < thumbs.length; i++) {
-        if (thumbs[i].id === selectedId) {
-            selectedThumb = thumbs[i];
+    for (let i = 0; i < product.gallery.length; i++) {
+        if (product.gallery[i].id === selectedId) {
+            selectedThumb = product.gallery[i];
             break;
         }
     }
@@ -39,8 +18,8 @@ export default function ProductGallery() {
     function displayThumbs() {
         const result = [];
 
-        for (let i = 0; i < thumbs.length; i++) {
-            const thumb = thumbs[i];
+        for (let i = 0; i < product.gallery.length; i++) {
+            const thumb = product.gallery[i];
 
             const isSelected = thumb.id === selectedId;
 

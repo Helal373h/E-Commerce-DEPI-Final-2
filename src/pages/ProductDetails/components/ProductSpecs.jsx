@@ -1,84 +1,9 @@
 
 import { useState } from "react";
 
-const stats = [
-    {
-        label: "WATERPROOF RATING",
-        value: "20,000 mm",
-        note: "JIS L 1092B Extreme Rain standard",
-    },
-    {
-        label: "MOISTURE VAPOR RATING",
-        value: "< 4.0 m²Pa/W",
-        note: "Hyper-breathable active vapour release",
-    },
-];
 
-const features = [
-    "Full perimeter heat-welded interior seams",
-    "Dual-direction matte black YKK® AquaGuard waterproof zippers",
-    "Six-pocket modular layout including concealed anti-theft RFID pass slot",
-    "Acid-reactive micro-dots providing 360° nocturnal roadway visibility",
-];
 
-const layers = [
-    "01. DWR RIPSTOP NYLON (EXTERIOR SHELL)",
-    "02. MICRO-POROUS PTFE MEMBRANE (20K/20K)",
-    "03. 150 ULTRA-LIGHT CIRCULAR KNIT WICKER",
-];
-
-const careInstructions = {
-    care: "MACHINE WASH COLD / HANG DRY ONLY",
-    made: "WHERE IS MADE",
-};
-
-// Fit & Dimensions
-const sizes = [
-    {
-        size: "XS",
-        chest: "102 cm",
-        shoulder: "44 cm",
-        length: "66 cm",
-        sleeve: "60 cm",
-    },
-    {
-        size: "S",
-        chest: "108 cm",
-        shoulder: "46 cm",
-        length: "68 cm",
-        sleeve: "62 cm",
-    },
-    {
-        size: "M",
-        chest: "114 cm",
-        shoulder: "48 cm",
-        length: "70 cm",
-        sleeve: "64 cm",
-    },
-    {
-        size: "L",
-        chest: "120 cm",
-        shoulder: "50 cm",
-        length: "72 cm",
-        sleeve: "66 cm",
-    },
-    {
-        size: "XL",
-        chest: "126 cm",
-        shoulder: "52 cm",
-        length: "74 cm",
-        sleeve: "68 cm",
-    },
-    {
-        size: "XXL",
-        chest: "132 cm",
-        shoulder: "54 cm",
-        length: "76 cm",
-        sleeve: "70 cm",
-    },
-];
-
-export default function ProductSpecs() {
+export default function ProductSpecs({product}) {
     const [activeTab, setActiveTab] = useState("specs");
 
     // Tabs Logic
@@ -127,8 +52,8 @@ export default function ProductSpecs() {
     function displayStats() {
         const result = [];
 
-        for (let i = 0; i < stats.length; i++) {
-            const s = stats[i];
+        for (let i = 0; i < product.stats.length; i++) {
+            const s = product.stats[i];
 
             result.push(
                 <div
@@ -157,8 +82,8 @@ export default function ProductSpecs() {
     function displayFeatures() {
         const result = [];
 
-        for (let i = 0; i < features.length; i++) {
-            const f = features[i];
+        for (let i = 0; i < product.features.length; i++) {
+            const f = product.features[i];
 
             result.push(
                 <li
@@ -181,8 +106,8 @@ export default function ProductSpecs() {
     function displayLayers() {
         const result = [];
 
-        for (let i = 0; i < layers.length; i++) {
-            const l = layers[i];
+        for (let i = 0; i < product.layers.length; i++) {
+            const l = product.layers[i];
 
             result.push(
                 <div
@@ -206,11 +131,11 @@ export default function ProductSpecs() {
         return (
             <>
                 <span className="shrink-0">
-                    {careInstructions.care}
+                    {product.careInstructions.care}
                 </span>
 
                 <span className="shrink-0">
-                    {careInstructions.made}
+                    {product.careInstructions.made}
                 </span>
             </>
         );
@@ -229,14 +154,7 @@ export default function ProductSpecs() {
                     </h2>
 
                     <p className="mt-4 text-[14px] leading-relaxed text-slate-500">
-                        Engineered for volatile atmospheric transitions,
-                        the Vektor Asymmetric Parka harmonizes tactical
-                        utility with post-industrial brutalism. Crafted
-                        from high-density Japanese 3-layer micro-ripstop
-                        nylon, this outer garment exhibits maximum
-                        breathability while generating an impenetrable
-                        barricade against horizontal rainfall and
-                        gale-force city winds.
+                        {product.description}
                     </p>
 
                     <div className="mt-6 grid grid-cols-2 gap-4 max-sm:grid-cols-1">
@@ -255,13 +173,12 @@ export default function ProductSpecs() {
                     <div className="flex justify-between gap-4 font-mono text-[12px] font-bold tracking-wide text-blue-600 max-sm:flex-col">
 
                         <span>
-                            CROSS-SECTION SCHEMATIC // T-99
+                            {product.blueprint.title}
                         </span>
 
                         <span className="text-slate-400">
-                            FABRIC WEIGHT: 165 GSM
+                            FABRIC WEIGHT: {product.blueprint.fabricWeight}
                         </span>
-
                     </div>
 
                     <div className="mt-8 space-y-4">
@@ -269,7 +186,7 @@ export default function ProductSpecs() {
                     </div>
 
                     <p className="mt-8 text-center font-mono text-[11px] font-bold tracking-wide text-blue-600">
-                        ZERO COMPROMISE WEATHER ARMOR
+                        {product.blueprint.footer}
                     </p>
 
                     <div className="mt-8 flex justify-between gap-4 rounded-md border border-slate-200 bg-white px-4 py-3 font-mono text-[12px] leading-relaxed text-slate-400 max-sm:flex-col">
