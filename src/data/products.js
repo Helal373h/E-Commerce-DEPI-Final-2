@@ -188,6 +188,12 @@ export const products = [
 
     createProduct({
         id: 1,
+        title: "VEKTOR ASYMMETRIC MODULAR SHELL PARKA",
+        collectionTag: "TECHNICAL SERIES",
+        size: "M",
+        color: "ONYX",
+        badge: "TECHNICAL SHELL",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "4.9 (480 REVIEWS)", // sample
         spec: "DWR RIPSTOP NYLON",
         text: "Engineered for volatile atmospheric transitions, the Vektor Asymmetric Parka combines technical protection, modular utility, and modern urban design.",
@@ -304,6 +310,12 @@ export const products = [
 
     createProduct({
         id: 2,
+        title: "AERO MODULAR CARGO TROUSER",
+        collectionTag: "UTILITY SERIES",
+        size: "M",
+        color: "ONYX",
+        badge: "IN STOCK",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "220 GSM RIPSTOP",
         text: "A modular cargo trouser designed for movement, utility, and a clean technical silhouette.",
@@ -388,6 +400,12 @@ export const products = [
 
     createProduct({
         id: 4,
+        title: "ECHO DISTORTION HEAVY TEE",
+        collectionTag: "CORE SERIES",
+        size: "M",
+        color: "ONYX",
+        badge: "ORGANIC COTTON",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "300 GSM COTTON",
         text: "A heavyweight cotton tee with a relaxed silhouette and understated graphic identity.",
@@ -476,6 +494,12 @@ export const products = [
 
     createProduct({
         id: 3,
+        title: "STRATA HYPER-TRACTION SHOE",
+        collectionTag: "FOOTWEAR LAB",
+        size: "42",
+        color: "ONYX",
+        badge: "LIMITED DROP",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "HIGH-TRACTION RUBBER",
         text: "A technical footwear silhouette engineered with a high-traction outsole and supportive construction.",
@@ -564,6 +588,12 @@ export const products = [
 
     createProduct({
         id: 8,
+        title: "APEX RUNNER SNEAKER",
+        collectionTag: "RUNNING LAB",
+        size: "42",
+        color: "WHITE",
+        badge: "NEW ARRIVAL",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "4.8 (190 REVIEWS)", // sample
         spec: "BREATHABLE MESH",
         text: "A lightweight everyday runner combining breathable construction and responsive cushioning.",
@@ -652,6 +682,12 @@ export const products = [
 
     createProduct({
         id: 9,
+        title: "TERRA ALL-TERRAIN BOOT",
+        collectionTag: "OUTDOOR SERIES",
+        size: "42",
+        color: "ONYX",
+        badge: "WATER RESISTANT",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "TERRAIN-GRIP OUTSOLE",
         text: "An all-terrain boot with durable construction, supportive ankle coverage, and a rugged outsole.",
@@ -744,6 +780,12 @@ export const products = [
 
     createProduct({
         id: 5,
+        title: "VECTOR MODULAR HOLSTER SLING",
+        collectionTag: "CARRY SYSTEM",
+        size: "OS",
+        color: "ONYX",
+        badge: "FIDLOCK® SPEC",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "MODULAR TECHNICAL SHELL",
         text: "A modular sling designed for everyday carry with compact storage and adjustable attachment systems.",
@@ -822,6 +864,12 @@ export const products = [
 
     createProduct({
         id: 10,
+        title: "TACTICAL CROSSBODY BAG",
+        collectionTag: "CARRY SERIES",
+        size: "OS",
+        color: "ONYX",
+        badge: "NEW ARRIVAL",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "5.0 (310 REVIEWS)", // sample
         spec: "TECHNICAL NYLON",
         text: "A compact crossbody bag with organized compartments and an adjustable strap for daily essentials.",
@@ -904,6 +952,12 @@ export const products = [
 
     createProduct({
         id: 12,
+        title: "AURA CROPPED TECH JACKET",
+        collectionTag: "WOMEN'S TECH SERIES",
+        size: "M",
+        color: "ONYX",
+        badge: "NEW ARRIVAL",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "LIGHTWEIGHT TECH SHELL",
         text: "A cropped technical jacket combining a clean silhouette, adjustable details, and lightweight protection.",
@@ -988,6 +1042,12 @@ export const products = [
 
     createProduct({
         id: 13,
+        title: "NOVA WIDE-LEG CARGO PANTS",
+        collectionTag: "WOMEN'S UTILITY SERIES",
+        size: "M",
+        color: "ONYX",
+        badge: "UTILITY SERIES",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "220 GSM WOVEN",
         text: "Wide-leg cargo pants with functional storage, adjustable details, and a relaxed contemporary silhouette.",
@@ -1072,6 +1132,12 @@ export const products = [
 
     createProduct({
         id: 14,
+        title: "ECHO FITTED TECH TEE",
+        collectionTag: "WOMEN'S CORE SERIES",
+        size: "M",
+        color: "ONYX",
+        badge: "ORGANIC COTTON",
+        badgeStyle: "bg-slate-900 text-white",
         rating: "0.0 (0 REVIEWS)", // sample
         spec: "220 GSM COTTON",
         text: "A fitted everyday tee with a soft cotton construction and a minimal technical aesthetic.",

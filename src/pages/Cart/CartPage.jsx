@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "../../components/Navbar";
 import { getCartData, validatePromoCode } from "../../services/cartService";
+import { getProductById } from "../../data/products";
 import CartItemCard from "./components/CartItemCard";
 import OrderSummary from "./components/OrderSummary";
 import PairsWellWith from "./components/PairsWellWith";
 
+const recommendations = [8, 10, 4].map(getProductById).filter(Boolean);
+
 const CartPage = () => {
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
-  const [recommendations, setRecommendations] = useState([]);
   const [vaultRef, setVaultRef] = useState("#URB-8492");
   const [taxRate, setTaxRate] = useState(0.08);
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -18,8 +19,6 @@ const CartPage = () => {
   useEffect(() => {
     const fetchCart = async () => {
       const data = await getCartData();
-      setItems([]);
-      setRecommendations(data.recommendations);
       setVaultRef(data.vaultRef);
       setTaxRate(data.taxRate);
       setAppliedCoupon(data.defaultCoupon);
@@ -61,7 +60,7 @@ const CartPage = () => {
           imageBadge: product.badge,
           imageBadgeColor: product.badgeStyle,
           price: product.price,
-          originalPrice: null,
+          originalPrice: product.isSale ? product.oldPrice : null,
           quantity: 1,
           image: product.image,
         },
@@ -85,13 +84,7 @@ const CartPage = () => {
 
   const handleCheckout = () => {
     navigate("/checkout", {
-      state: {
-        items,
-        appliedCoupon,
-        subtotal,
-        taxRate,
-        vaultRef,
-      },
+      state: { items, appliedCoupon, subtotal, taxRate, vaultRef },
     });
   };
 
