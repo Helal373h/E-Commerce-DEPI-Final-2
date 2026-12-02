@@ -9,17 +9,36 @@ const OrderSummary = ({
   onApplyCoupon,
   onRemoveCoupon,
   onCheckout,
+  completedOrder,
 }) => {
   const [showPromoInput, setShowPromoInput] = useState(false);
   const [promoCode, setPromoCode] = useState("");
   const [promoError, setPromoError] = useState("");
   const [applying, setApplying] = useState(false);
 
-  const estimatedTax = subtotal * taxRate;
+  const effectiveSubtotal =
+    completedOrder && subtotal === 0
+      ? Number(completedOrder.subtotal || 0)
+      : subtotal;
+  const effectivePieces =
+    completedOrder && totalPieces === 0 && Array.isArray(completedOrder.items)
+      ? completedOrder.items.reduce(
+          (sum, item) => sum + (item.quantity ?? item.qty ?? 1),
+          0
+        )
+      : totalPieces;
+
+  const estimatedTax = effectiveSubtotal * taxRate;
   const discountAmount = appliedCoupon
-    ? subtotal * (appliedCoupon.discountPercent / 100)
+    ? effectiveSubtotal * (appliedCoupon.discountPercent / 100)
     : 0;
-  const totalAllocation = Math.max(0, subtotal + estimatedTax - discountAmount);
+  const shippingAmount = completedOrder
+    ? Number(completedOrder.shippingPrice || 0)
+    : 0;
+  const totalAllocation = Math.max(
+    0,
+    effectiveSubtotal + estimatedTax + shippingAmount - discountAmount
+  );
 
   const handlePromoSubmit = async (e) => {
     e.preventDefault();
@@ -38,6 +57,30 @@ const OrderSummary = ({
 
   return (
     <div className="space-y-5">
+      {completedOrder && (
+        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 text-emerald-900 shadow-xs">
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-700">
+              ✓ ORDER CONFIRMED // {completedOrder.vaultRef || vaultRef}
+            </span>
+            <span className="text-[11px] font-mono font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">
+              DISPATCH QUEUED
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-emerald-700">
+            Checkout completed for{" "}
+            <span className="font-bold">
+              {completedOrder.customer?.first_name?.value || ""}{" "}
+              {completedOrder.customer?.last_name?.value || ""}
+            </span>
+            {completedOrder.customer?.email?.value
+              ? ` (${completedOrder.customer.email.value})`
+              : ""}
+            .
+          </p>
+        </div>
+      )}
+
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="h-2 w-full bg-[#2563eb]" />
 
@@ -53,9 +96,9 @@ const OrderSummary = ({
 
           <div className="space-y-4 text-sm sm:text-base">
             <div className="flex items-center justify-between text-slate-600">
-              <span>Subtotal ({totalPieces} pieces)</span>
+              <span>Subtotal ({effectivePieces} pieces)</span>
               <span className="font-bold text-slate-900">
-                ${subtotal.toFixed(2)}
+                ${effectiveSubtotal.toFixed(2)}
               </span>
             </div>
 
@@ -69,9 +112,15 @@ const OrderSummary = ({
                   ?
                 </span>
               </span>
-              <span className="font-bold text-[#16a34a] bg-emerald-50 px-2.5 py-1 rounded-md text-xs sm:text-sm">
-                FREE ($0.00)
-              </span>
+              {shippingAmount === 0 ? (
+                <span className="font-bold text-[#16a34a] bg-emerald-50 px-2.5 py-1 rounded-md text-xs sm:text-sm">
+                  FREE ($0.00)
+                </span>
+              ) : (
+                <span className="font-bold text-slate-900">
+                  ${shippingAmount.toFixed(2)}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center justify-between text-slate-600">

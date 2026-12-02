@@ -7,6 +7,7 @@ import OrderSummary from "./components/OrderSummary";
 import PairsWellWith from "./components/PairsWellWith";
 
 const recommendations = [8, 10, 4].map(getProductById).filter(Boolean);
+const CHECKOUT_STORAGE_KEY = "depi_checkout_state";
 
 const CartPage = () => {
   const navigate = useNavigate();
@@ -82,9 +83,45 @@ const CartPage = () => {
     0
   );
 
+  // حساب الخصم بنفس منطق OrderSummary تماماً لضمان تطابق السعر في Checkout
+  const discountPercent = Number(
+    appliedCoupon?.discountPercent ??
+      appliedCoupon?.percentage ??
+      appliedCoupon?.discount ??
+      0
+  );
+  const fixedDiscount = Number(appliedCoupon?.amount ?? 0);
+  const discountAmount = appliedCoupon
+    ? discountPercent > 0
+      ? subtotal * (discountPercent / 100)
+      : fixedDiscount
+    : 0;
+
+  const estimatedTax = subtotal * taxRate;
+  const totalAllocation = Math.max(0, subtotal + estimatedTax - discountAmount);
+
   const handleCheckout = () => {
+    const checkoutPayload = {
+      items,
+      appliedCoupon,
+      subtotal,
+      discountAmount,
+      taxRate,
+      totalAllocation,
+      vaultRef,
+    };
+
+    try {
+      localStorage.setItem(
+        CHECKOUT_STORAGE_KEY,
+        JSON.stringify(checkoutPayload)
+      );
+    } catch (error) {
+      console.error("Failed to save checkout state to localStorage:", error);
+    }
+
     navigate("/checkout", {
-      state: { items, appliedCoupon, subtotal, taxRate, vaultRef },
+      state: checkoutPayload,
     });
   };
 

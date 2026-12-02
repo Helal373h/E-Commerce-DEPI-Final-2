@@ -1,6 +1,8 @@
 import { useLocation } from "react-router-dom";
 import placeholderImg from "/src/assets/placeholder0.png";
 
+const CHECKOUT_STORAGE_KEY = "depi_checkout_state";
+
 function formatPrice(value) {
   return `$${Number(value || 0).toFixed(2)}`;
 }
@@ -50,29 +52,60 @@ function ManifestItem({ item }) {
   );
 }
 
-export default function ManifestOrderSummary({ shipping ,onCompleteOrder}) {
+export default function ManifestOrderSummary({ shipping, onCompleteOrder }) {
   const { state } = useLocation();
 
-  const items = state?.items || [];
-  const appliedCoupon = state?.appliedCoupon || null;
-  const taxRate = state?.taxRate ?? 0.08;
-  const vaultRef = state?.vaultRef || "#URB-8492";
+  let savedState = null;
+  if (!state?.items) {
+    try {
+      const raw = localStorage.getItem(CHECKOUT_STORAGE_KEY);
+      savedState = raw ? JSON.parse(raw) : null;
+    } catch {
+      savedState = null;
+    }
+  }
+
+  const checkoutData = state?.items ? state : savedState;
+
+  const items = checkoutData?.items ?? [];
+  const appliedCoupon = checkoutData?.appliedCoupon ?? null;
+  const taxRate = Number(checkoutData?.taxRate ?? 0.08);
+  const vaultRef = checkoutData?.vaultRef ?? "#URB-8492";
 
   const subtotal = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0,
+    (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1),
+    0
   );
 
-  const discountAmount = appliedCoupon
-    ? subtotal * (appliedCoupon.discountPercent / 100)
+  // قراءة قيمة الخصم الممررة مباشرة أو حسابها من الكوبون أياً كان اسم الحقل
+  const couponPercent = Number(
+    appliedCoupon?.discountPercent ??
+      appliedCoupon?.percentage ??
+      appliedCoupon?.discount ??
+      0
+  );
+  const couponFixed = Number(appliedCoupon?.amount ?? 0);
+
+  const computedDiscount = appliedCoupon
+    ? couponPercent > 0
+      ? subtotal * (couponPercent / 100)
+      : couponFixed
     : 0;
 
+  const passedDiscount = Number(checkoutData?.discountAmount ?? 0);
+  const discountAmount =
+    passedDiscount > 0 ? passedDiscount : computedDiscount;
+
+  const hasDiscount = discountAmount > 0 || Boolean(appliedCoupon);
+  const couponLabel =
+    appliedCoupon?.code || appliedCoupon?.label || "VAULT PASS";
+
   const estimatedTax = subtotal * taxRate;
-  const shippingPrice = shipping?.price || 0;
+  const shippingPrice = Number(shipping?.price || 0);
 
   const total = Math.max(
     0,
-    subtotal + estimatedTax - discountAmount + shippingPrice,
+    subtotal + estimatedTax - discountAmount + shippingPrice
   );
 
   return (
@@ -110,17 +143,16 @@ export default function ManifestOrderSummary({ shipping ,onCompleteOrder}) {
           <div className="flex gap-2">
             <input
               readOnly
-              value={appliedCoupon?.code || "NO COUPON"}
+              value={hasDiscount ? couponLabel : "NO COUPON"}
               aria-label="Promotional code"
               className="h-9 min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#f8fafc] px-3 text-[10px] text-slate-700"
             />
           </div>
 
-          {appliedCoupon && (
+          {hasDiscount && (
             <div className="mt-2">
               <span className="rounded-full border border-blue-100 bg-blue-50 px-2 py-1 text-[8px] font-bold text-blue-600">
-                ✓ APPLIED: {appliedCoupon.code} (-
-                {appliedCoupon.discountPercent}%)
+                ✓ APPLIED: {couponLabel} (-{formatPrice(discountAmount)})
               </span>
             </div>
           )}
@@ -139,9 +171,9 @@ export default function ManifestOrderSummary({ shipping ,onCompleteOrder}) {
             </strong>
           </div>
 
-          {appliedCoupon && (
+          {hasDiscount && (
             <div className="flex justify-between text-blue-600">
-              <span>Vault Pass Deduction ({appliedCoupon.code})</span>
+              <span>Vault Pass Deduction ({couponLabel})</span>
               <strong>-{formatPrice(discountAmount)}</strong>
             </div>
           )}
@@ -199,29 +231,6 @@ export default function ManifestOrderSummary({ shipping ,onCompleteOrder}) {
             serialized tamper seals.
           </p>
         </div>
-      </section>
-
-      <section
-        className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4"
-        aria-label="Dispatch desk status"
-      >
-        <div className="flex items-center gap-3">
-          <span className="text-[18px] text-blue-600">◉</span>
-
-          <div>
-            <h2 className="text-[9px] font-extrabold text-slate-800">
-              DISPATCH DESK ACTIVE
-            </h2>
-
-            <p className="mt-0.5 text-[8px] text-slate-500">
-              Priority concierge live chat available 24/7
-            </p>
-          </div>
-        </div>
-
-        <span className="text-[8px] font-extrabold tracking-wide text-blue-600">
-          CONNECT
-        </span>
       </section>
     </aside>
   );
