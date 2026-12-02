@@ -1,5 +1,4 @@
 import { useState } from "react";
-import placeholder0 from "/src/assets/Shopcart/placeholder0.png";
 
 
 
@@ -59,7 +58,6 @@ export default function ProductGallery({ product }) {
                 {displayThumbs()}
             </div>
 
-            {/* Main Image */}
             <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-3">
                 <img
                     src={selectedThumb.image}

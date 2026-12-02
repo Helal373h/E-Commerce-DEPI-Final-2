@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import placeholder0 from "/src/assets/placeholder0.png";
 import heroImg from "/src/assets/Home/hero.png";
 
 const hero = {
