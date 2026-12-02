@@ -98,7 +98,7 @@ export default function Hero() {
                 <div className="mt-8 flex flex-wrap gap-4">
                     <Link
                         to="/collections"
-                        className="flex h-12 w-[210px] items-center justify-center gap-2 rounded-xl bg-blue-600 text-[12px] font-extrabold tracking-[0.1em] text-white shadow-lg shadow-blue-600/25"
+                        className="flex h-12 w-[210px] items-center justify-center gap-2 rounded-xl bg-blue-600 text-[12px] font-extrabold tracking-[0.1em] transition-colors hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25"
                     >
                         {hero.primaryLabel}
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

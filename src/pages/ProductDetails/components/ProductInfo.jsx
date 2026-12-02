@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 
-export default function ProductInfo({product}) {
+export default function ProductInfo({product, onAddToCart}) {
     const [selectedColorId, setSelectedColorId] = useState(product.colors[0].id);
 
     let selectedColor = product.colors[0];
@@ -109,7 +109,28 @@ export default function ProductInfo({product}) {
         return result;
     }
 
+        function handleAddToCart() {
+        if (selectedSize === null) {
+            alert("Please select a size first");
+            return;
+        }
 
+        const cartItem = {
+            id: product.id,
+            title: product.name,
+            price: product.price,
+            image: product.image,
+            size: selectedSize,
+            color: selectedColor.name,
+            quantity: quantity,
+            collectionTag: product.collectionTag,
+            imageBadge: product.badge,
+            imageBadgeColor: product.badgeStyle,
+            originalPrice: product.oldPrice,
+        };
+
+        onAddToCart(cartItem);
+        }
 
     return (
         <section className="flex min-w-0 flex-col">
@@ -209,7 +230,8 @@ export default function ProductInfo({product}) {
 
                     <button
                         type="button"
-                        className="flex h-12 flex-1 items-center justify-center rounded-xl bg-blue-600 text-[13px] font-extrabold tracking-wide text-white"
+                        onClick={handleAddToCart}
+                        className="flex h-12 flex-1 items-center justify-center transition-colors hover:bg-blue-700 rounded-xl bg-blue-600 text-[13px] font-extrabold tracking-wide text-white"
                     >
                         {product.addToCartLabel} — ${product.price}
                     </button>
