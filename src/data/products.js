@@ -324,8 +324,8 @@ export const products = [
         image: menCargoFront,
         type: "men",
         isNew: false,
-        isSale: true,
-        oldPrice: 260,
+        isSale: false,
+        oldPrice: null,
         gallery: [
             { id: 1, image: menCargoFront, label: "FRONT VIEW" },
             { id: 2, image: menCargoBack, label: "BACK VIEW" },
@@ -508,8 +508,8 @@ export const products = [
         image: shoeStrataFront,
         type: "shoes",
         isNew: false,
-        isSale: true,
-        oldPrice: 350,
+        isSale: false,
+        oldPrice: null,
         gallery: [
             { id: 1, image: shoeStrataFront, label: "FRONT VIEW" },
             { id: 2, image: shoeStrataBack, label: "BACK VIEW" },
@@ -1056,8 +1056,8 @@ export const products = [
         image: womenPantsFront,
         type: "women",
         isNew: false,
-        isSale: true,
-        oldPrice: 210,
+        isSale: false,
+        oldPrice: null,
         gallery: [
             { id: 1, image: womenPantsFront, label: "FRONT VIEW" },
             { id: 2, image: womenPantsBack, label: "BACK VIEW" },
@@ -1145,7 +1145,7 @@ export const products = [
         img: womenTeeFront,
         image: womenTeeFront,
         type: "women",
-        isNew: false,
+        isNew: true,
         isSale: false,
         oldPrice: null,
         gallery: [

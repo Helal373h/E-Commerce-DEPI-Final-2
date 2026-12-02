@@ -45,7 +45,7 @@ export default function Manifesto() {
         <section className="border-y border-slate-100">
             <div className="mx-auto grid w-full max-w-[1430px] grid-cols-[minmax(0,1fr)_520px] items-center gap-10 px-5 py-16 md:px-10 max-md:grid-cols-1">
 
-                {/* Text side */}
+                
                 <div>
                     <p className="flex items-center gap-2 font-mono text-[11px] font-extrabold tracking-[0.16em] text-blue-600">
                         <span className="h-px w-3 bg-blue-600" />
@@ -60,13 +60,11 @@ export default function Manifesto() {
                         {manifesto.text}
                     </p>
 
-                    {/* Statistics */}
                     <div className="mt-10 flex gap-5 max-sm:flex-col max-sm:gap-6">
                         {displayStats()}
                     </div>
                 </div>
 
-                {/* Image side */}
                 <div className="relative overflow-hidden rounded-3xl border border-slate-200">
                     <img
                         src={manifestoJPG}
@@ -74,7 +72,6 @@ export default function Manifesto() {
                         className="aspect-[4/5] w-full object-cover"
                     />
 
-                    {/* Image caption */}
                     <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3">
                         <div className="min-w-0">
                             <p className="font-mono text-[11px] font-bold text-blue-600">

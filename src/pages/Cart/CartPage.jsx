@@ -9,9 +9,9 @@ import PairsWellWith from "./components/PairsWellWith";
 const recommendations = [8, 10, 4].map(getProductById).filter(Boolean);
 const CHECKOUT_STORAGE_KEY = "depi_checkout_state";
 
-const CartPage = () => {
+const CartPage = ({ cart, setCart }) => {
   const navigate = useNavigate();
-  const [items, setItems] = useState([]);
+  const items = cart;
   const [vaultRef, setVaultRef] = useState("#URB-8492");
   const [taxRate, setTaxRate] = useState(0.08);
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -29,14 +29,17 @@ const CartPage = () => {
   }, []);
 
   const handleUpdateQuantity = (id, newQty) => {
-    if (newQty < 1) return;
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, quantity: newQty } : item))
-    );
+      if (newQty < 1) return;
+
+      setCart((prev) =>
+          prev.map((item) =>
+              item.id === id ? { ...item, quantity: newQty } : item
+          )
+      );
   };
 
   const handleRemoveItem = (id) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
+      setCart((prev) => prev.filter((item) => item.id !== id));
   };
 
   const handleQuickAdd = (product) => {

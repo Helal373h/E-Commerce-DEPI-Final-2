@@ -36,7 +36,7 @@ export default function CuratedPairings() {
                     key={item.id}
                     className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
                 >
-                    {/* Product Image */}
+                    
                     <div className="relative">
                         <img
                             src={item.gallery[0].image}
@@ -44,7 +44,7 @@ export default function CuratedPairings() {
                             className="aspect-[3/4] w-full object-cover"
                         />
 
-                        {/* Product Tag */}
+
                         {item.tag && (
                             <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-slate-700">
                                 {item.tag}
@@ -52,24 +52,21 @@ export default function CuratedPairings() {
                         )}
                     </div>
 
-                    {/* Product Details */}
+                    
                     <div className="p-4">
 
-                        {/* Category */}
                         {item.category && (
                             <p className="text-[11px] font-bold tracking-wide text-slate-400">
                                 {item.category}
                             </p>
                         )}
 
-                        {/* Product Name */}
                         {item.name && (
                             <h3 className="mt-2 text-[20px] font-extrabold leading-snug text-slate-900">
                                 {item.name}
                             </h3>
                         )}
 
-                        {/* Price */}
                         {item.price && (
                             <div className="mt-4 text-[28px] font-extrabold text-slate-900">
                                 {item.price}
@@ -86,7 +83,7 @@ export default function CuratedPairings() {
     return (
         <section className="mx-auto w-full max-w-[1440px] px-5 py-16 md:px-8">
 
-            {/* Heading + Navigation */}
+            
             <div className="mb-8 flex items-end justify-between">
 
                 <div>
@@ -99,7 +96,7 @@ export default function CuratedPairings() {
                     </h2>
                 </div>
 
-                {/* Carousel Buttons */}
+                
                 <div className="flex gap-2">
                     <button
                         type="button"
@@ -123,7 +120,7 @@ export default function CuratedPairings() {
                 </div>
             </div>
 
-            {/* Products Grid */}
+            
             <div className="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
                 {displayPairings()}
             </div>

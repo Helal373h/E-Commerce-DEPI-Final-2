@@ -6,7 +6,7 @@ import { useState } from "react";
 export default function ProductSpecs({product}) {
     const [activeTab, setActiveTab] = useState("specs");
 
-    // Tabs Logic
+
     function selectSpecs() {
         setActiveTab("specs");
     }
@@ -15,7 +15,7 @@ export default function ProductSpecs({product}) {
         setActiveTab("fit");
     }
 
-    // Display Tabs
+    
     function displayTabs() {
         return (
             <div className="flex gap-6 overflow-x-auto border-b border-slate-200">
@@ -48,7 +48,7 @@ export default function ProductSpecs({product}) {
         );
     }
 
-    // Display Stats
+    
     function displayStats() {
         const result = [];
 
@@ -146,7 +146,7 @@ export default function ProductSpecs({product}) {
         return (
             <div className="mt-10 grid grid-cols-2 gap-10 max-md:grid-cols-1">
 
-                {/* Left: Specifications */}
+                
                 <div>
 
                     <h2 className="text-[24px] font-extrabold tracking-[-0.03em] text-slate-900">
@@ -167,7 +167,7 @@ export default function ProductSpecs({product}) {
 
                 </div>
 
-                {/* Right: Blueprint */}
+
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
 
                     <div className="flex justify-between gap-4 font-mono text-[12px] font-bold tracking-wide text-blue-600 max-sm:flex-col">
@@ -198,12 +198,12 @@ export default function ProductSpecs({product}) {
         );
     }
 
-    // Display Size Table
+    
     function displaySizes() {
         const result = [];
 
-        for (let i = 0; i < sizes.length; i++) {
-            const s = sizes[i];
+        for (let i = 0; i < product.measurements.length; i++) {
+             const s = product.measurements[i];
 
             result.push(
                 <tr
@@ -236,7 +236,6 @@ export default function ProductSpecs({product}) {
         return result;
     }
 
-    // FIT TAB
     function displayFit() {
         return (
             <div className="mt-10">
