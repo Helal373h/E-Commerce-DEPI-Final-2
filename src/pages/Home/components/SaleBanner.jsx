@@ -12,7 +12,7 @@ const sale = {
     vaultText: "Tier 1 discount tiers expire when inventory counter reaches zero.",
 };
 
-// Countdown length: 2 days, 14 hours, 38 minutes, 40 seconds
+
 const DURATION = 2 * 86400 + 14 * 3600 + 38 * 60 + 40;
 
 function pad(n) {
@@ -118,7 +118,6 @@ export default function SaleBanner() {
                     </div>
                 </div>
 
-                {/* Image side */}
                 <div className="relative h-[320px] sm:h-[440px] lg:h-auto">
                     <img
                         src={saleImage}

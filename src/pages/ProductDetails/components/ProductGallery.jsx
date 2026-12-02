@@ -54,7 +54,7 @@ export default function ProductGallery({ product }) {
     return (
         <section className="grid grid-cols-[104px_minmax(0,1fr)] gap-4 self-start max-sm:grid-cols-1">
 
-            {/* Thumbnails */}
+            
             <div className="flex flex-col gap-3 max-sm:order-2 max-sm:flex-row">
                 {displayThumbs()}
             </div>

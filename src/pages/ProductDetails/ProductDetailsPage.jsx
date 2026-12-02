@@ -19,19 +19,19 @@ export default function ProductDetailsPage({ setCart }) {
         }
     }
 
-function addToCart(item) {
-    setCart((prev) => {
-        let existingItemIndex = -1;
+    function addToCart(item) {
+        setCart((prev) => {
+            let existingItemIndex = -1;
 
-        for (let i = 0; i < prev.length; i++) {
-            if (
-                prev[i].id === item.id &&
-                prev[i].size === item.size &&
-                prev[i].color === item.color
-            ) {
-                existingItemIndex = i;
-                break;
-            }
+            for (let i = 0; i < prev.length; i++) {
+                if (
+                    prev[i].id === item.id &&
+                    prev[i].size === item.size &&
+                    prev[i].color === item.color
+                ) {
+                    existingItemIndex = i;
+                    break;
+                }
         }
 
         if (existingItemIndex !== -1) {
@@ -49,9 +49,7 @@ function addToCart(item) {
     });
 }
 
-    if (!selectedProduct) {
-        return <div>Product not found.</div>;
-    }
+
 
     return (
         <div className="min-h-screen bg-[#f8fafc] font-sans text-slate-900">

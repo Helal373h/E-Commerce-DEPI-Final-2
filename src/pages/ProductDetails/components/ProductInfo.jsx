@@ -109,7 +109,7 @@ export default function ProductInfo({product, onAddToCart}) {
         return result;
     }
 
-        function handleAddToCart() {
+    function handleAddToCart() {
         if (selectedSize === null) {
             alert("Please select a size first");
             return;
@@ -130,13 +130,13 @@ export default function ProductInfo({product, onAddToCart}) {
         };
 
         onAddToCart(cartItem);
-        }
+    }
 
     return (
         <section className="flex min-w-0 flex-col">
             <div className="flex flex-1 flex-col justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4">
 
-                {/* Product Header */}
+                
                 <div className="flex items-center justify-between">
                     <p className="font-mono text-[12px] font-bold tracking-wide text-blue-600">
                         {product.brand} // {product.edition}
@@ -169,7 +169,7 @@ export default function ProductInfo({product, onAddToCart}) {
                     </div>
                 </div>
 
-                {/* Colors */}
+                
                 <div className="mt-3">
                     <div className="flex justify-between text-[12px] font-bold tracking-wide text-slate-400">
                         <span>
@@ -203,7 +203,7 @@ export default function ProductInfo({product, onAddToCart}) {
                     </div>
                 </div>
 
-                {/* Quantity & Add to Cart */}
+                
                 <div className="mt-4 flex items-center gap-3">
                     <div className="flex h-12 items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 text-[14px] font-semibold text-slate-700">
                         <button type="button" className="text-slate-400" 

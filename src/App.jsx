@@ -6,7 +6,6 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 
 import HomePage from "./pages/Home/HomePage";
-import LoginPage from "./pages/Login/LoginPage";
 import CartPage from "./pages/Cart/CartPage";
 import ProductDetailsPage from "./pages/ProductDetails/ProductDetailsPage";
 import AllCollectionsPage from "./pages/ShopCollection/AllCollectionsPage";
@@ -36,7 +35,6 @@ export default function App() {
             <Route element={<Layout cartCount={cartCount} />}>
                 <Route path="/" element={<HomePage />} />
 
-                <Route path="/login" element={<LoginPage />} />
 
                 <Route path="/checkout" element={<CheckOutPage />} />
 

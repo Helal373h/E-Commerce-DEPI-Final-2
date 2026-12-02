@@ -59,10 +59,10 @@ export default function Hero() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-white/10" />
 
-            {/* Content */}
+            
             <div className="relative mx-auto flex min-h-[842px] w-full max-w-[1440px] flex-col justify-end px-5 pb-10 md:px-10 max-md:min-h-[700px]">
 
-                {/* Top pills row */}
+                
                 <div className="flex  items-center justify-between gap-3">
                     <div className="flex h-9 items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 font-mono text-[11px] tracking-[0.08em]">
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
@@ -77,24 +77,24 @@ export default function Hero() {
                     </div>
                 </div>
 
-                {/* Season label */}
+                
                 <p className="mt-12 font-mono text-[12px] font-bold tracking-[0.2em] text-blue-600">
                     {hero.season}
                 </p>
 
-                {/* Title */}
+                
                 <h1 className="mt-3 text-[72px] font-extrabold leading-[69px] tracking-[-0.04em] text-slate-900 max-md:text-[44px] max-md:leading-[46px]">
                     {hero.titleLine1}
                     <br />
                     <span className="text-blue-600">{hero.titleLine2}</span>
                 </h1>
 
-                {/* Paragraph */}
+                
                 <p className="mt-6 max-w-[672px] text-[18px] leading-[29px] text-slate-600 max-md:text-[15px] max-md:leading-[24px]">
                     {hero.text}
                 </p>
 
-                {/* Buttons */}
+                
                 <div className="mt-8 flex flex-wrap gap-4">
                     <Link
                         to="/collections"
@@ -118,7 +118,7 @@ export default function Hero() {
                     </button>
                 </div>
 
-                {/* Spec cards */}
+                
                 <div className="mt-12 grid max-w-[1500px] grid-cols-4 gap-3 max-md:grid-cols-2">
                     {displaySpecs()}
                 </div>
