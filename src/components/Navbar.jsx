@@ -72,7 +72,7 @@ function SearchBox({ mobile = false, onNavigate }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search drops, pieces..."
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-gray-500"
+          className="relative z-10 min-w-0 flex-1 bg-transparent text-sm font-medium text-black caret-black outline-none placeholder:text-gray-500"
         />
 
         {query && (
