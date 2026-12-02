@@ -1,5 +1,4 @@
 
-import placeholder0 from "/src/assets/placeholder0.png";
 import manifestoJPG from "/src/assets/Home/manifesto.jpg";
 
 const manifesto = {
