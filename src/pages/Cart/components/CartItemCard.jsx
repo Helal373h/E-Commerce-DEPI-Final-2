@@ -5,9 +5,9 @@ const CartItemCard = ({ item, onUpdateQuantity, onRemove }) => {
   const navigate = useNavigate();
   const itemSubtotal = (item.price * item.quantity).toFixed(2);
 
-  const handleOpenProduct = () => {
-    navigate("/product", { state: { product: item } });
-  };
+const handleOpenProduct = () => {
+  navigate(`/product/${item.id}`, { state: { product: item } });
+};
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs transition-all hover:border-slate-300">
