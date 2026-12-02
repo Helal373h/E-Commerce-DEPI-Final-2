@@ -13,7 +13,7 @@ const sale = {
 };
 
 
-const DURATION = 2 * 86400 + 14 * 3600 + 38 * 60 + 40;
+const DURATION =50;
 
 function pad(n) {
     return String(n).padStart(2, "0");

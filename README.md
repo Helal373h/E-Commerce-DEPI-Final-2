@@ -1,166 +1,180 @@
-# E-Commerce DEPI Project
+# URBANOVA — E-Commerce Storefront (DEPI Final Project)
 
-A multi-page e-commerce storefront covering the full shopping journey, from browsing products to order confirmation.
+URBANOVA is a front-end e-commerce storefront for a technical / urban streetwear brand. It covers the full shopping journey: browsing collections, filtering, viewing product details, managing a cart with promo codes, checking out, and getting an order confirmation.
+
+> **Status:** front-end only. Product data and cart data are mocked locally. The code is structured so the mock services can be replaced with real API calls later.
+
+---
 
 ## Features
 
-- Home page with featured content
-- Login and account access
-- Product collection browsing
-- Product details view
-- Shopping cart
-- Checkout with shipping details
-- Order confirmation
+- **Home page**: hero, category grid, sale banner, manifesto, community essentials, and atelier locations.
+- **Collections**: one page reused for `/collections`, `/new-arrivals`, `/men`, `/women`, and `/sale`, with a sidebar filter (category, size fit, color palette, material, toggles) and a reset button.
+- **Product details**: image gallery (front / side / back / detail), size and color selection, specs, measurements, care info, and curated pairings.
+- **Cart**: item cards, order summary with tax, promo-code validation, and "Pairs well with" recommendations.
+- **Checkout**: progress stepper, contact details, shipping destination, delivery option, payment section, and an order manifest summary.
+- **Order confirmation**: summary page shown after checkout.
+- **Navbar and footer**: shared layout with a live cart item count.
 
 ## Tech Stack
 
-- React
-- Vite
-- JavaScript
-- CSS / Tailwind CSS
+| Area | Technology |
+|---|---|
+| UI library | React (function components + hooks) |
+| Routing | React Router (`react-router-dom`) |
+| Styling | Tailwind CSS v4 + DaisyUI, `tailwind-merge` |
+| Fonts | DM Sans, Figtree |
+| Data | Local mock data (`src/data`, `src/services`) |
+
+---
+
+## Architecture
+
+The app is a single-page application (SPA) with a layered structure. There is no backend yet.
+
+```
+              main.jsx
+   (StrictMode + BrowserRouter)
+                 │
+                 ▼
+              App.jsx
+   • defines all routes
+   • holds global cart state (cart, setCart)
+   • computes cartCount
+                 │
+                 ▼
+        Layout (Navbar + <Outlet/> + Footer)
+                 │
+   ┌──────┬──────┼───────────┬──────────┬──────────┐
+   ▼      ▼      ▼           ▼          ▼          ▼
+ Home  Collections  ProductDetails  Cart   Checkout  OrderConfirmation
+   │      │            │            │         │
+   └──────┴────┬───────┴────────────┴─────────┘
+               ▼
+     Data / Service layer
+   data/products.js      → product catalog + helper functions
+   services/cartService  → mock async cart + promo-code API
+   services/Functionalities → add-to-cart, favourites, price formatting
+```
+
+### Layers
+
+1. **Entry:** `main.jsx` mounts the app inside `BrowserRouter`.
+2. **App shell:** `App.jsx` declares the routes, keeps the cart state, and passes `cart` / `setCart` down to the Product Details and Cart pages. It also scrolls to the top on every route change.
+3. **Layout:** `components/layout/Layout.jsx` wraps every page with the `Navbar` and `Footer` using React Router's `<Outlet />`.
+4. **Pages:** each page lives in its own folder, with page-specific components inside a `components/` subfolder.
+5. **Data / service layer:**
+   - `data/products.js` is the single source of truth for the catalog. A `createProduct()` factory fills in defaults (sizes, colors, perks, measurements) so each product only defines what is different. Helpers: `getProductById`, `getProductsByCategory`, `getProductsByType`, `getNewArrivals`, `getSaleProducts`.
+   - `services/cartService.js` simulates an API with async functions (`getCartData`, `validatePromoCode`) and a small delay. It is marked with a TODO to replace them with Axios requests when a backend exists.
+   - `services/Functionalities.js` holds shared helpers such as `formatPrice`.
+
+### Routes
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/collections`, `/new-arrivals`, `/men`, `/women`, `/sale` | All Collections (title and filtering depend on the path) |
+| `/product/:id` | Product Details |
+| `/cart` | Cart |
+| `/checkout` | Checkout |
+| `/order-confirmation` | Order Confirmation |
+
+---
 
 ## Project Structure
 
-```text
+```
 src/
-├── main.jsx
-├── App.jsx
+├── main.jsx                      # App entry (StrictMode + BrowserRouter)
+├── App.jsx                       # Routes + global cart state
+├── App.css
+├── index.css                     # Tailwind, DaisyUI, font variables
+│
 ├── components/
 │   ├── Navbar.jsx
 │   ├── Footer.jsx
 │   └── layout/
-│       └── Layout.jsx
+│       └── Layout.jsx            # Navbar + Outlet + Footer
+│
 ├── pages/
 │   ├── Home/
-│   │   └── components/
-│   │       ├── Hero.jsx
-│   │       ├── CategoryGrid.jsx
-│   │       ├── SaleBanner.jsx
-│   │       ├── Manifesto.jsx
-│   │       ├── CommunityEssentials.jsx
-│   │       └── AtelierLocations.jsx
+│   │   ├── HomePage.jsx
+│   │   └── components/           # Hero, CategoryGrid, SaleBanner, Manifesto,
+│   │                             # CommunityEssentials, AtelierLocations
 │   ├── ShopCollection/
-│   │   └── AllCollectionsPage.jsx
+│   │   └── AllCollectionsPage.jsx   # Listing + filter sidebar
 │   ├── ProductDetails/
-│   │   └── components/
-│   │       ├── Gallery.jsx
-│   │       ├── Info.jsx
-│   │       ├── Specs.jsx
-│   │       └── CuratedPairings.jsx
+│   │   ├── ProductDetailsPage.jsx
+│   │   └── components/           # ProductGallery, ProductInfo, ProductSpecs,
+│   │                             # CuratedPairings
 │   ├── Cart/
-│   │   └── components/
-│   │       ├── CartItemCard.jsx
-│   │       ├── OrderSummary.jsx
-│   │       └── PairsWellWith.jsx
+│   │   ├── CartPage.jsx
+│   │   └── components/           # CartItemCard, OrderSummary, PairsWellWith
 │   ├── Checkout/
-│   │   └── components/
-│   │       └── shipping-dispatch/
-│   ├── Login/
-│   │   └── components/
-│   │       ├── AuthFormCard.jsx
-│   │       ├── AuthPromoCard.jsx
-│   │       └── StatusStrip.jsx
-│   ├── orderconfirmation/
-│   └── ...
+│   │   ├── checkoutPage.jsx
+│   │   └── components/shipping-dispatch/
+│   │                             # TopProgressStepper, ContactDossier,
+│   │                             # DispatchDestination, LogisticsFrequency,
+│   │                             # PaymentProtocol, ManifestOrderSummary,
+│   │                             # SectionCard
+│   └── orderconfirmation/
+│       └── Orderconfirmation.jsx
+│
+├── data/
+│   └── products.js               # Product catalog + helper functions
+│
 ├── services/
-│   ├── authService.js
-│   ├── cartService.js
-│   └── Functionalities.js
+│   ├── cartService.js            # Mock cart / promo-code API
+│   └── Functionalities.js        # Cart, favourites, price formatting helpers
+│
 └── assets/
-    ├── Home/
-    ├── ShopCollection/
-    ├── ProductDetails/
-    ├── Cart/
-    ├── Checkout/
-    ├── Login/
-    └── orderconfirmation/
+    ├── navbar/                   # Icons
+    ├── Home/                     # Hero, grid, community, banner images
+    ├── Shopcart/                 # Cart icons and placeholder
+    ├── Checkout/                 # Checkout icons
+    └── products/
+        ├── men/                  # Parka, cargo trousers, tee
+        ├── woman/                # Jacket, pants, tee
+        ├── footwear/             # Strata, Apex, Terra
+        └── accessories/          # Sling, crossbody bag
 ```
 
-## Architecture
-
-### Pages
-
-Each page contains its own components and logic. This keeps the code organized and makes each page easier to maintain.
-
-### Shared Components
-
-The `components/` directory contains reusable components used across multiple pages, such as:
-
-- Navbar
-- Footer
-- Layout
-
-### Services
-
-The `services/` directory contains reusable functionality and mock data, including:
-
-- Authentication services
-- Cart services
-- Product data
-- Shared helpers and functionalities
-
-These services provide data and functionality in place of a backend API.
-
-### Assets
-
-The `assets/` directory contains images, icons, and other visual resources grouped by page.
+---
 
 ## Getting Started
 
-### 1. Install Dependencies
+> The upload contained only the `src/` folder, so the commands below assume a standard Vite + React setup. Adjust them if your `package.json` differs.
 
 ```bash
+# 1. Clone
+git clone https://github.com/youssefelganini/E-Commerce-DEPI-Final-2.git
+cd E-Commerce-DEPI-Final-2
+
+# 2. Install dependencies
 npm install
-```
 
-### 2. Start the Development Server
-
-```bash
+# 3. Start the dev server
 npm run dev
 ```
 
-For Windows PowerShell, if script execution is blocked:
+Then open the local URL printed in the terminal (usually `http://localhost:5173`).
 
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
+Main dependencies: `react`, `react-dom`, `react-router-dom`, `tailwindcss`, `daisyui`, `tailwind-merge`.
 
-### 3. Build for Production
+## Demo Promo Codes
 
-```bash
-npm run build
-```
-
-### 4. Preview the Production Build
-
-```bash
-npm run preview
-```
-
-## Development Guidelines
-
-- Use shared components for UI repeated across pages.
-- Keep page-specific components inside their corresponding page folders.
-- Keep mock data and reusable helper logic in `services/`.
-- Avoid duplicating data or functionality across components.
-- Keep asset imports organized and use clear, descriptive filenames.
-- Update import paths after moving files.
-- Keep routing definitions centralized in `App.jsx`.
-- The shared `Layout` should provide the common page structure (Navbar, page content, Footer).
-
-## Project Scope
-
-This project is a frontend storefront. Services currently provide mock/local data and helpers in place of a backend API.
-
-## Pages
-
-| Page | Purpose |
+| Code | Discount |
 |---|---|
-| Home | Entry point and featured content |
-| Login | Account access |
-| Shop Collection | Browse the product catalogue |
-| Product Details | View an individual product |
-| Cart | Review selected items |
-| Checkout | Shipping and payment |
-| Order Confirmation | Confirm the completed order |
+| `NOVA24` | 10% |
+| `URBAN15` | 15% |
+
+
+
+## Team
+
+Mohamed Abdelsamal (Shop collection and checkout)
+Youssef mohamed (Home + product page)
+Mohamed  Helal (Cart)
+Anas (Navbar + Footer + routing)
+Ahmed (Figma + order confirmation)
+

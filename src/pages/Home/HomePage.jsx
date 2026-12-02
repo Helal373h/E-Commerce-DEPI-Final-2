@@ -11,7 +11,7 @@ export default function HomePage() {
         <div className="min-h-screen bg-[#f8fafc] font-sans text-slate-900">
             <Hero />
             <CategoryGrid />
-            <SaleBanner />
+            {/* <SaleBanner /> */}
             <CommunityEssentials />
             <Manifesto />
             <AtelierLocations />
