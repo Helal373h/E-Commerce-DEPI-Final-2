@@ -147,12 +147,12 @@ export default function ProductInfo({product, onAddToCart}) {
                     </p>
                 </div>
 
-                {/* Product Name */}
+       
                 <h1 className="mt-3 text-[28px] font-extrabold leading-[1.1] tracking-[-0.04em] text-slate-900">
                     {product.name}
                 </h1>
 
-                {/* Price */}
+                
                 <div className="mt-3 border-t border-slate-200 pt-3">
                     <div className="flex items-center gap-3">
                         <span className="text-[30px] font-extrabold tracking-tight text-slate-900">
@@ -188,7 +188,7 @@ export default function ProductInfo({product, onAddToCart}) {
                     </div>
                 </div>
 
-                {/* Sizes */}
+                
                 <div className="mt-3">
                     <div className="flex justify-between text-[12px] font-bold tracking-wide text-slate-400">
                         <span>{product.sizeLabel}</span>

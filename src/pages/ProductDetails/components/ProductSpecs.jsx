@@ -78,7 +78,6 @@ export default function ProductSpecs({product}) {
         return result;
     }
 
-    // Display Features
     function displayFeatures() {
         const result = [];
 
@@ -102,7 +101,6 @@ export default function ProductSpecs({product}) {
         return result;
     }
 
-    // Display Layers
     function displayLayers() {
         const result = [];
 
@@ -126,7 +124,6 @@ export default function ProductSpecs({product}) {
         return result;
     }
 
-    // Display Care Instructions
     function displayCareInstructions() {
         return (
             <>
@@ -141,7 +138,6 @@ export default function ProductSpecs({product}) {
         );
     }
 
-    // SPECS TAB
     function displaySpecs() {
         return (
             <div className="mt-10 grid grid-cols-2 gap-10 max-md:grid-cols-1">
@@ -286,7 +282,6 @@ export default function ProductSpecs({product}) {
         );
     }
 
-    // Select Tab Content
     function displayTabContent() {
         if (activeTab === "specs") {
             return displaySpecs();
