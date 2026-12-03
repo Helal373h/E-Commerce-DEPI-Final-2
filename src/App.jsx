@@ -33,7 +33,7 @@ export default function App() {
       <Route element={<Layout cartCount={cartCount} />}>
         <Route path="/" element={<HomePage />} />
 
-        <Route path="/checkout" element={<CheckOutPage />} />
+        <Route path="/checkout" element={<CheckOutPage setBagCart={setCart} />} />
 
         <Route
           path="/product/:id"
