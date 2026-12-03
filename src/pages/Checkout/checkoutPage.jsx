@@ -38,17 +38,17 @@ const LOGISTICS_OPTIONS = [
 
 const INITIALINPUTDATA = {
     email: { value: undefined, optional: false },
-    territory: { value: undefined, optional: false },
+    territory: { value: "us", optional: false },
     first_name: { value: undefined, optional: false },
     last_name: { value: undefined, optional: false },
     street_address: { value: undefined, optional: false },
     apt_suite: { value: undefined, optional: true },
-    metro_city: { value: undefined, optional: false },
-    state: { value: undefined, optional: false },
-    postal_code: { value: undefined, optional: false },
-    country_code: { value: undefined, optional: false },
+    metro_city: { value: "Los Angeles", optional: false },
+    state: { value: "ca", optional: false },
+    postal_code: { value: "90014", optional: false },
+    country_code: { value: "+1", optional: false },
     sms_line: { value: undefined, optional: false },
-    logistics_frequency: { value: undefined, optional: false },
+    logistics_frequency: { value: "PRIORITY AIR DROP", optional: false },
     card_number: { value: undefined, optional: false },
     expiration: { value: undefined, optional: false },
     cvc: { value: undefined, optional: false },
@@ -1130,7 +1130,7 @@ function ManifestOrderSummary({
 // -----------------------------------------------------------------------------
 // Main Page Component
 // -----------------------------------------------------------------------------
-export default function CheckOutPage({ CART = MANIFEST_ITEMS }) {
+export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -1154,7 +1154,8 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS }) {
             : CART;
 
     const appliedCoupon = incomingState.appliedCoupon ?? null;
-    const passedDiscount = incomingState.discountAmount ?? 0;
+    // الخصم بيتحسب من الكوبون علشان يتحدث لو الكمية اتغيرت
+    const passedDiscount = 0;
 
     const [total, setTotal] = useState(0);
     const [cart, setCart] = useState(initialCartFromBag);
@@ -1186,28 +1187,42 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS }) {
             const shippingPrice = hasFreeShipping ? 0 : SHIPPING_COST;
             const finalTotal = afterDiscount + shippingPrice;
 
-            const orderSummaryData = {
+            // نفس الأسماء اللي صفحة Order Confirmation بتقراها
+            const field = (name) => userData[name].value ?? "";
+
+            const order = {
+                id: `URB-${Date.now().toString().slice(-8)}`,
+                createdAt: new Date().toISOString(),
                 items: cart,
                 subtotal,
-                discountAmount,
-                shippingPrice,
-                hasFreeShipping,
+                discount: discountAmount,
+                tax: 0, // إجمالي صفحة الدفع مفيهوش ضريبة منفصلة
                 total: finalTotal,
-                customer: userData,
-                vaultRef: incomingState.vaultRef || "#URB-8492",
-                taxRate: incomingState.taxRate ?? 0.08,
-                appliedCoupon,
-                orderCompleted: true,
+                customer: { email: field("email") },
+                shippingAddress: {
+                    firstName: field("first_name"),
+                    lastName: field("last_name"),
+                    street: field("street_address"),
+                    apartment: field("apt_suite"),
+                    city: field("metro_city"),
+                    state: field("state").toUpperCase(),
+                    postalCode: field("postal_code"),
+                    country: field("territory").toUpperCase(),
+                    phone: `${field("country_code")} ${field("sms_line")}`,
+                },
+                shipping: {
+                    method: field("logistics_frequency"),
+                    price: shippingPrice,
+                },
+                paymentMethod: "card-demo",
+                // مهم: بيانات الكارت مش بتتبعت ولا بتتحفظ
             };
 
-            localStorage.setItem(
-                "lastOrderSummary",
-                JSON.stringify(orderSummaryData),
-            );
+            localStorage.removeItem(CHECKOUT_STORAGE_KEY);
+            localStorage.removeItem("lastOrderSummary"); // نسخة قديمة كان فيها بيانات الكارت
+            setBagCart?.([]); // تفضية السلة بعد الطلب
 
-            navigate("/cart", {
-                state: orderSummaryData,
-            });
+            navigate("/order-confirmation", { state: { order } });
         } else {
             const getMissingFieldsString = () => {
                 return Object.keys(userData)
@@ -1222,7 +1237,6 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS }) {
             alert(
                 `please fill all the input fields \n empty fields are :\n${getMissingFieldsString()}`,
             );
-            console.log(userData);
         }
     };
 
