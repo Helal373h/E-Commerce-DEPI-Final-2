@@ -64,21 +64,15 @@ const getId = (item) => item.id ?? item.sku ?? item.title ?? item.name;
 const getPrice = (item) => Number(item.price) || 0;
 
 const MANIFEST_ITEMS = products.slice(0, 3);
-
+const TAX_PERCENTAGE = 8;
 function calculateDiscountAmount(subtotal, appliedCoupon, passedDiscount) {
-    const percent = Number(
-        appliedCoupon?.discountPercent ??
-            appliedCoupon?.percentage ??
-            appliedCoupon?.discount ??
-            0,
-    );
+    console.log(appliedCoupon);
+
+    const percent = Number(appliedCoupon.discountPercent ?? 0);
     const fixed = Number(appliedCoupon?.amount ?? 0);
 
-    const computed = appliedCoupon
-        ? percent > 0
-            ? subtotal * (percent / 100)
-            : fixed
-        : 0;
+    const computed = percent > 0 ? subtotal * (percent / 100) : fixed;
+    console.log(subtotal);
 
     const explicit = Number(passedDiscount ?? 0);
     return explicit > 0 ? explicit : computed;
@@ -885,13 +879,15 @@ function ManifestOrderSummary({
         appliedCoupon,
         passedDiscount,
     );
-    const afterDiscount = Math.max(0, subtotal - discountAmount);
+    console.log(discountAmount);
 
+    const afterDiscount = Math.max(0, subtotal - discountAmount);
     const itemCount = cartItems.reduce((n, item) => n + getQty(item), 0);
     const isEmpty = cartItems.length === 0;
-    const hasFreeShipping = afterDiscount >= FREE_SHIPPING_THRESHOLD;
+    const hasFreeShipping = true;
     const shippingFee = isEmpty || hasFreeShipping ? 0 : SHIPPING_COST;
-    const computedFinalTotal = isEmpty ? 0 : afterDiscount + shippingFee;
+    const Tax = (subtotal * TAX_PERCENTAGE) / 100;
+    const computedFinalTotal = isEmpty ? 0 : afterDiscount + shippingFee + Tax;
 
     useEffect(() => {
         if (typeof setTotal === "function") setTotal(computedFinalTotal);
@@ -944,7 +940,7 @@ function ManifestOrderSummary({
         setCartItems((prev) => prev.filter((item) => getId(item) !== id));
     };
 
-    const displayTotal = total > 0 ? total : computedFinalTotal;
+    const displayTotal = computedFinalTotal;
     const couponLabel = appliedCoupon?.code || appliedCoupon?.label || "COUPON";
 
     return (
@@ -953,8 +949,8 @@ function ManifestOrderSummary({
                 <h2 className="flex items-center gap-2 text-[13px] font-extrabold text-slate-800">
                     <span aria-hidden="true" className="text-blue-600">
                         ▤
-                    </span>{" "}
-                    MANIFEST // {String(itemCount).padStart(2, "0")}{" "}
+                    </span>
+                    MANIFEST // {String(itemCount).padStart(2, "0")}
                     {itemCount === 1 ? "ITEM" : "ITEMS"}
                 </h2>
                 <button
@@ -997,7 +993,7 @@ function ManifestOrderSummary({
 
             <div className="space-y-2 border-t border-slate-200 pt-3 text-[9px]">
                 <div className="flex items-center justify-between gap-3 text-slate-500">
-                    <span>Garment Manifest Subtotal</span>
+                    <span>Order Subtotal</span>
                     <span className="font-mono font-extrabold text-slate-800">
                         {formatPrice(subtotal)}
                     </span>
@@ -1018,36 +1014,29 @@ function ManifestOrderSummary({
                     <span className="flex flex-wrap items-center gap-1.5">
                         Priority Airborne Dispatch
                         <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[7px] font-extrabold text-blue-600">
-                            OVER ${FREE_SHIPPING_THRESHOLD}
+                            FREE
                         </span>
                     </span>
                     <span className="font-mono font-extrabold text-slate-800">
-                        {hasFreeShipping ? (
-                            <span className="font-extrabold text-emerald-600">
-                                ACTIVE
-                            </span>
-                        ) : (
-                            <span className="font-extrabold text-slate-400">
-                                {formatPrice(
-                                    Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount),
-                                )}
-                            </span>
-                        )}
+                        <span className="font-extrabold text-emerald-600">
+                            ACTIVE
+                        </span>
                     </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-3 text-slate-500">
                     <span>Shipping Price</span>
                     <span className="font-mono font-extrabold text-slate-800">
-                        {hasFreeShipping ? (
-                            <span className="font-extrabold text-emerald-600">
-                                FREE
-                            </span>
-                        ) : (
-                            <span className="font-extrabold text-slate-400">
-                                {formatPrice(SHIPPING_COST)}
-                            </span>
-                        )}
+                        <span className="font-extrabold text-emerald-600">
+                            FREE
+                        </span>
+                    </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 text-slate-500">
+                    <span>Estimated Sales Tax (8%)</span>
+                    <span className="font-mono font-extrabold text-slate-800">
+                        {Tax}
                     </span>
                 </div>
             </div>
@@ -1148,17 +1137,13 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
         ? location.state
         : savedState || {};
 
-    const initialCartFromBag =
-        Array.isArray(incomingState.items) && incomingState.items.length > 0
-            ? incomingState.items
-            : CART;
-
     const appliedCoupon = incomingState.appliedCoupon ?? null;
+
     // الخصم بيتحسب من الكوبون علشان يتحدث لو الكمية اتغيرت
     const passedDiscount = 0;
 
     const [total, setTotal] = useState(0);
-    const [cart, setCart] = useState(initialCartFromBag);
+    const [cart, setCart] = useState(CART);
     const [userData, setUserData] = useState(INITIALINPUTDATA);
 
     const handleDataChange = (fieldName, newValue) => {
@@ -1173,7 +1158,7 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
 
     const handleComplete = () => {
         if (isformReady(userData)) {
-            const subtotal = cart.reduce(
+            const subtotal = CART.reduce(
                 (sum, item) => sum + getPrice(item) * getQty(item),
                 0,
             );
@@ -1183,7 +1168,8 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
                 passedDiscount,
             );
             const afterDiscount = Math.max(0, subtotal - discountAmount);
-            const hasFreeShipping = afterDiscount >= FREE_SHIPPING_THRESHOLD;
+
+            const hasFreeShipping = true;
             const shippingPrice = hasFreeShipping ? 0 : SHIPPING_COST;
             const finalTotal = afterDiscount + shippingPrice;
 
@@ -1193,7 +1179,7 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
             const order = {
                 id: `URB-${Date.now().toString().slice(-8)}`,
                 createdAt: new Date().toISOString(),
-                items: cart,
+                items: CART,
                 subtotal,
                 discount: discountAmount,
                 tax: 0, // إجمالي صفحة الدفع مفيهوش ضريبة منفصلة
@@ -1252,8 +1238,8 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
                 </div>
                 <ManifestOrderSummary
                     total={total}
-                    setCartItems={setCart}
-                    cartItems={cart}
+                    setCartItems={setBagCart}
+                    cartItems={CART}
                     setTotal={setTotal}
                     handleCompleteOrder={handleComplete}
                     appliedCoupon={appliedCoupon}
