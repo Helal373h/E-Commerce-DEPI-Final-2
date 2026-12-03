@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
-import { formatPrice } from "./../../services/Functionalities";
+import { formatPrice } from "../../services/Functionalities";
 import { products } from "../../data/products";
 import { Link, useLocation } from "react-router-dom";
 import { useNavigate } from "react-router";
@@ -709,11 +709,7 @@ function ContactDossier({ handleDataChange }) {
         <SectionCard
             number="01"
             title="CONTACT DOSSIER"
-            rightContent={
-                <span className="text-blue-600">
-                    HAVE A VAULT ACCOUNT? LOG IN
-                </span>
-            }
+
         >
             <div>
                 <label
