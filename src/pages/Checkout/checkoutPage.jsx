@@ -1139,7 +1139,6 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
     const passedDiscount = 0;
 
     const [total, setTotal] = useState(0);
-    const [cart, setCart] = useState(CART);
     const [userData, setUserData] = useState(INITIALINPUTDATA);
 
     const handleDataChange = (fieldName, newValue) => {
