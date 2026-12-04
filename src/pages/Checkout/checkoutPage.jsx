@@ -1135,7 +1135,6 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
 
     const appliedCoupon = incomingState.appliedCoupon ?? null;
 
-    // الخصم بيتحسب من الكوبون علشان يتحدث لو الكمية اتغيرت
     const passedDiscount = 0;
 
     const [total, setTotal] = useState(0);
@@ -1168,7 +1167,6 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
             const shippingPrice = hasFreeShipping ? 0 : SHIPPING_COST;
             const finalTotal = afterDiscount + shippingPrice;
 
-            // نفس الأسماء اللي صفحة Order Confirmation بتقراها
             const field = (name) => userData[name].value ?? "";
 
             const order = {
@@ -1177,7 +1175,7 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
                 items: CART,
                 subtotal,
                 discount: discountAmount,
-                tax: 0, // إجمالي صفحة الدفع مفيهوش ضريبة منفصلة
+                tax: 0,
                 total: finalTotal,
                 customer: { email: field("email") },
                 shippingAddress: {
@@ -1196,12 +1194,12 @@ export default function CheckOutPage({ CART = MANIFEST_ITEMS, setBagCart }) {
                     price: shippingPrice,
                 },
                 paymentMethod: "card-demo",
-                // مهم: بيانات الكارت مش بتتبعت ولا بتتحفظ
+                
             };
 
             localStorage.removeItem(CHECKOUT_STORAGE_KEY);
-            localStorage.removeItem("lastOrderSummary"); // نسخة قديمة كان فيها بيانات الكارت
-            setBagCart?.([]); // تفضية السلة بعد الطلب
+            localStorage.removeItem("lastOrderSummary"); 
+            setBagCart?.([]); 
 
             navigate("/order-confirmation", { state: { order } });
         } else {
