@@ -98,7 +98,7 @@ const VALID_COUPONS = {
   URBAN15: { code: "URBAN15", discountPercent: 15, label: "COUPON: URBAN15 (15% OFF)" },
 };
 
-// TODO: استبدل الدوال دي بطلبات Axios للـ Backend API لما يجهز
+
 export const getCartData = async () => {
   await new Promise((res) => setTimeout(res, 250));
   return {

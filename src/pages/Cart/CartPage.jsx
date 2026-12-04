@@ -86,7 +86,7 @@ const CartPage = ({ cart = [], setCart }) => {
     0
   );
 
-  // حساب الخصم بنفس منطق OrderSummary تماماً لضمان تطابق السعر في Checkout
+ 
   const discountPercent = Number(
     appliedCoupon?.discountPercent ??
       appliedCoupon?.percentage ??

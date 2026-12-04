@@ -23,9 +23,9 @@ const OrderSummary = ({
   const effectivePieces =
     completedOrder && totalPieces === 0 && Array.isArray(completedOrder.items)
       ? completedOrder.items.reduce(
-          (sum, item) => sum + (item.quantity ?? item.qty ?? 1),
-          0
-        )
+        (sum, item) => sum + (item.quantity ?? item.qty ?? 1),
+        0
+      )
       : totalPieces;
 
   const estimatedTax = effectiveSubtotal * taxRate;
@@ -162,7 +162,7 @@ const OrderSummary = ({
               className="w-full flex items-center justify-between text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-700 hover:text-slate-900 cursor-pointer"
             >
               <span>HAVE AN ACCESS CODE / GIFT CARD?</span>
-              <span className="text-slate-400 text-sm">
+              <span className="text-slate-950 text-sm">
                 {showPromoInput ? "▴" : "▾"}
               </span>
             </button>
@@ -175,7 +175,7 @@ const OrderSummary = ({
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
                     placeholder="Enter code (e.g. NOVA24)"
-                    className="flex-1 text-sm border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2563eb] uppercase"
+                    className="flex-1 text-sm text-slate-950 placeholder:text-slate-400 border border-slate-950 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2563eb] uppercase"
                   />
                   <button
                     type="submit"

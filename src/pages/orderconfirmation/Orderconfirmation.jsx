@@ -5,12 +5,12 @@ import placeholderImg from "/src/assets/placeholder0.png";
 const STEPS = ["01 CART", "02 SHIPPING", "03 PAYMENT"];
 
 const card = "rounded-2xl border border-slate-200 bg-white p-5 md:p-6";
-const eyebrow = "text-[11px] font-bold tracking-wide text-blue-600";
+const eyebrow = "text-sm font-bold tracking-wide text-blue-600";
 const heading = "mt-1 font-figtree text-xl font-extrabold text-slate-900";
 const primaryBtn =
-  "rounded-xl bg-blue-600 px-5 py-3 text-[11px] font-bold text-white hover:bg-blue-700";
+  "rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700";
 const outlineBtn =
-  "rounded-xl border border-slate-200 bg-white px-5 py-3 text-[11px] font-bold text-slate-800 hover:bg-slate-50";
+  "rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50";
 
 function formatPrice(value) {
   return `$${Number(value || 0).toFixed(2)}`;
@@ -60,7 +60,7 @@ function getFullAddress(address) {
 function ProgressBar() {
   return (
     <div className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 py-4 text-[11px] font-bold md:px-12">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm font-bold md:px-12">
         <p>
           <span className="text-blue-600">● ORDER CREATED</span>
           <span className="mx-2 text-slate-300">/</span>
@@ -110,17 +110,17 @@ function OrderHero({ order }) {
 
   return (
     <section className={card}>
-      <p className="inline-block rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-600">
+      <p className="inline-block rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-sm font-bold text-blue-600">
         ● ORDER CREATED // DEMO MODE
       </p>
 
-      <span className="ml-3 text-[11px] text-slate-400">STATUS: PENDING</span>
+      <span className="ml-3 text-sm text-slate-400">STATUS: PENDING</span>
 
       <h1 className="mt-4 font-figtree text-2xl font-extrabold text-slate-900 md:text-3xl">
         ORDER RECEIVED // AWAITING PROCESSING
       </h1>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-bold">
         <span className="text-slate-400">ORDER ID:</span>
 
         <span className="rounded-lg bg-blue-50 px-3 py-1 text-blue-600">
@@ -136,14 +136,14 @@ function OrderHero({ order }) {
         </button>
       </div>
 
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
         Thank you, <strong className="text-slate-900">{customerName}</strong>.
         Your order has been created successfully and is currently waiting for
         processing. Order updates will be associated with your email address:{" "}
         <strong className="text-blue-600">{order.customer?.email}</strong>.
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-slate-500">
+      <div className="mt-4 flex flex-wrap gap-2 text-sm text-slate-500">
         <span className="rounded-lg bg-slate-100 px-3 py-2">
           ORDER DATE: {formatDate(order.createdAt)}
         </span>
@@ -156,9 +156,7 @@ function OrderHero({ order }) {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <a href="#tracking" className={primaryBtn}>
-          ◎ VIEW ORDER STATUS
-        </a>
+
 
         <Link to="/collections" className={outlineBtn}>
           CONTINUE SHOPPING →
@@ -208,7 +206,7 @@ function DispatchTracking({ order }) {
           <h2 className={heading}>ORDER TRACKING // DEMO</h2>
         </div>
 
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[11px]">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
           <p className="text-slate-400">CURRENT STATUS</p>
 
           <p className="mt-1 font-bold text-amber-600">PENDING // DEMO</p>
@@ -235,7 +233,7 @@ function DispatchTracking({ order }) {
                   : "border-slate-200"
             }`}
           >
-            <div className="flex justify-between gap-2 text-[10px] font-bold">
+            <div className="flex justify-between gap-2text-xmfont-bold">
               <span
                 className={
                   phase.status === "done"
@@ -261,14 +259,14 @@ function DispatchTracking({ order }) {
               {phase.title}
             </h3>
 
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">
               {phase.text}
             </p>
           </li>
         ))}
       </ol>
 
-      <p className="mt-4 text-[10px] font-bold text-slate-400">
+      <p className="mt-4text-xmfont-bold text-slate-400">
         DEMO TRACKING — NO LIVE CARRIER CONNECTION
       </p>
     </section>
@@ -281,7 +279,7 @@ function DispatchTracking({ order }) {
 
 function InfoBox({ title, badge, children }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-[11px] leading-relaxed text-slate-500">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-500">
       <div className="mb-2 flex justify-between gap-2 font-bold">
         <span className="text-slate-400">{title}</span>
         <span className="text-blue-600">{badge}</span>
@@ -334,7 +332,7 @@ function DispatchSecurity({ order }) {
         <p>No actual payment has been processed.</p>
       </InfoBox>
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-[11px] text-slate-600">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-600">
         <p className="font-bold text-amber-600">DEMO ORDER NOTICE</p>
 
         <p className="mt-1">
@@ -381,7 +379,7 @@ function PurchasedItems({ order }) {
           <h2 className={heading}>ORDER ITEMS ({items.length})</h2>
         </div>
 
-        <span className="rounded-lg bg-amber-50 px-3 py-1 text-[10px] font-bold text-amber-600">
+        <span className="rounded-lg bg-amber-50 px-3 py-1text-xmfont-bold text-amber-600">
           STATUS: PENDING
         </span>
       </div>
@@ -407,7 +405,7 @@ function PurchasedItems({ order }) {
                   className="h-28 w-20 rounded-lg object-cover"
                 />
 
-                <span className="absolute bottom-1 left-1 rounded bg-slate-900 px-1.5 py-0.5 text-[8px] font-bold text-white">
+                <span className="absolute bottom-1 left-1 rounded bg-slate-900 px-1.5 py-0.5text-xsfont-bold text-white">
                   QTY: {quantity}
                 </span>
               </div>
@@ -419,17 +417,17 @@ function PurchasedItems({ order }) {
                   <span>{formatPrice(price * quantity)}</span>
                 </div>
 
-                <p className="mt-2 text-[10px] text-slate-500">
+                <p className="mt-2text-xmtext-slate-500">
                   SIZE: {item.size || "N/A"}
                   {" // "}
                   COLOR: {item.color || "N/A"}
                 </p>
 
-                <p className="mt-2 text-[10px] text-slate-500">
+                <p className="mt-2text-xmtext-slate-500">
                   UNIT PRICE: {formatPrice(price)}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-2 text-[9px] font-bold">
+                <div className="mt-4 flex flex-wrap gap-2text-xsfont-bold">
                   {(item.materialBadge || item.material) && (
                     <span className="rounded bg-blue-50 px-2 py-1 text-blue-600">
                       {item.materialBadge || item.material}
@@ -448,7 +446,7 @@ function PurchasedItems({ order }) {
         })}
       </ul>
 
-      <div className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-[11px] text-slate-500">
+      <div className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">
         <SummaryRow label="PRODUCTS SUBTOTAL" value={formatPrice(subtotal)} />
 
         <SummaryRow
@@ -469,9 +467,9 @@ function PurchasedItems({ order }) {
 
         <div className="flex items-end justify-between gap-3 border-t border-slate-200 pt-3">
           <div>
-            <p className="text-sm font-extrabold text-slate-900">ORDER TOTAL</p>
+            <p className="text-base font-extrabold text-slate-900">ORDER TOTAL</p>
 
-            <p className="text-[9px] font-bold text-amber-600">
+            <p className="text-xs font-bold text-amber-600">
               PENDING // DEMO ORDER
             </p>
           </div>
@@ -538,7 +536,7 @@ function SupportCards() {
       </section>
 
       <section className={card}>
-        <p className="text-[11px] font-bold tracking-wide text-emerald-600">
+        <p className="text-sm font-bold tracking-wide text-emerald-600">
           ORDER INFORMATION
         </p>
 
@@ -549,7 +547,7 @@ function SupportCards() {
           later.
         </p>
 
-        <div className="mt-4 rounded-lg bg-slate-50 p-3 text-[11px] font-bold text-slate-600">
+        <div className="mt-4 rounded-lg bg-slate-50 p-3 text-sm font-bold text-slate-600">
           ORDER MANAGEMENT: DEMO VERSION
         </div>
       </section>
@@ -577,7 +575,7 @@ export default function OrderConfirmationPage() {
             NO ORDER FOUND
           </h1>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-500">
+          <p className="mt-3 text-base leading-relaxed text-slate-500">
             There is no order information available. Please add products to your
             cart and complete the checkout process first.
           </p>
@@ -591,7 +589,7 @@ export default function OrderConfirmationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f9fb] pb-14 font-dm">
+    <div className="min-h-screen bg-[#f8f9fb] pb-14 font-sans text-slate-900">
       <ProgressBar />
 
       <main className="mx-auto max-w-[1280px] space-y-5 px-5 pt-6 md:px-12">

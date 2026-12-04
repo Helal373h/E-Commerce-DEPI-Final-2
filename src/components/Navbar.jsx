@@ -148,15 +148,13 @@ export default function Navbar({ cartCount }) {
     setMenuOpen(false);
   }
 
-  const navLinks = [
-    { name: "New Arrivals", path: "/new-arrivals" },
-    { name: "Men", path: "/men" },
-    { name: "Women", path: "/women" },
-    { name: "Collections", path: "/collections" },
-    { name: "Shoes", path: "/shoes" },
-    { name: "Bags", path: "/bags" },
-    { name: "Sale", path: "/sale" },
-  ];
+ const navLinks = [
+   { name: "New Arrivals", path: "/new-arrivals" },
+   { name: "Men", path: "/men" },
+   { name: "Women", path: "/women" },
+   { name: "Collections", path: "/collections" },
+   { name: "Sale", path: "/sale" },
+ ];
 
   function displayNavLinks() {
     const result = [];

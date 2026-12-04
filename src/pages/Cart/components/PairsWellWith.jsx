@@ -17,7 +17,7 @@ const handleOpenProduct = (product) => {
 
   return (
     <section className="mt-14 pt-10 border-t border-slate-200/70">
-      {/* الهيدر */}
+      
       <div className="flex items-end justify-between mb-6">
         <div>
           <span className="block text-[10px] font-bold tracking-widest uppercase text-[#2563eb] mb-1">
@@ -28,7 +28,6 @@ const handleOpenProduct = (product) => {
           </h2>
         </div>
 
-        {/* أسهم التنقل */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -47,7 +46,7 @@ const handleOpenProduct = (product) => {
         </div>
       </div>
 
-      {/* شبكة الكروت */}
+      
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {products.map((product) => {
           const isAdded = addedId === product.id;
@@ -58,7 +57,7 @@ const handleOpenProduct = (product) => {
               className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all"
             >
               <div>
-                {/* صورة المنتج + البادج */}
+                
                 <div
                   onClick={() => handleOpenProduct(product)}
                   className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-100 mb-4 cursor-pointer"
@@ -77,7 +76,7 @@ const handleOpenProduct = (product) => {
                   )}
                 </div>
 
-                {/* التصنيف والسعر */}
+                
                 <div className="flex items-center justify-between text-[10px] font-bold tracking-wider uppercase mb-1">
                   <span className="text-slate-400">{product.category}</span>
                   <span className="text-xs font-extrabold text-slate-900">
@@ -85,7 +84,7 @@ const handleOpenProduct = (product) => {
                   </span>
                 </div>
 
-                {/* العنوان والوصف */}
+                
                 <h3
                   onClick={() => handleOpenProduct(product)}
                   className="text-xs sm:text-sm font-extrabold text-slate-900 uppercase mb-1 cursor-pointer hover:text-[#2563eb] transition-colors"
@@ -97,7 +96,7 @@ const handleOpenProduct = (product) => {
                 </p>
               </div>
 
-              {/* زرار الإضافة السريعة */}
+              
               <button
                 type="button"
                 onClick={(e) => {

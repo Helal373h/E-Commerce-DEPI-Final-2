@@ -1,3 +1,4 @@
+
 import "./App.css";
 import { useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
@@ -12,49 +13,55 @@ import OrderConfirmationPage from "./pages/orderconfirmation/Orderconfirmation";
 import CheckOutPage from "./pages/Checkout/checkoutPage";
 
 export default function App() {
-  const loc = useLocation();
+    const loc = useLocation();
 
-  function handleScroll() {
-    window.scrollTo(0, 0);
-  }
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [loc.pathname]);
 
-  useEffect(handleScroll, [loc.pathname]);
+    const [cart, setCart] = useState([]);
 
-  const [cart, setCart] = useState([]);
+    let cartCount = 0;
 
-  let cartCount = 0;
+    for (let i = 0; i < cart.length; i++) {
+        cartCount += cart[i].quantity;
+    }
 
-  for (let i = 0; i < cart.length; i++) {
-    cartCount += cart[i].quantity;
-  }
+    return (
+        <Routes>
+            <Route element={<Layout cartCount={cartCount} />}>
+                <Route path="/" element={<HomePage />} />
 
-  return (
-    <Routes>
-      <Route element={<Layout cartCount={cartCount} />}>
-        <Route path="/" element={<HomePage />} />
+                <Route
+                    path="/checkout"
+                    element={<CheckOutPage setBagCart={setCart} CART={cart} />}
+                />
 
-        <Route path="/checkout" element={<CheckOutPage />} />
+                <Route
+                    path="/product/:id"
+                    element={
+                        <ProductDetailsPage cart={cart} setCart={setCart} />
+                    }
+                />
 
-        <Route
-          path="/product/:id"
-          element={<ProductDetailsPage cart={cart} setCart={setCart} />}
-        />
+                <Route
+                    path="/cart"
+                    element={<CartPage cart={cart} setCart={setCart} />}
+                />
 
-        <Route
-          path="/cart"
-          element={<CartPage cart={cart} setCart={setCart} />}
-        />
+                <Route path="/collections" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/new-arrivals" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/men" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/women" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/footwear" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/bags" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/sale" element={<AllCollectionsPage setCart={setCart} />} />
 
-        <Route path="/collections" element={<AllCollectionsPage />} />
-        <Route path="/new-arrivals" element={<AllCollectionsPage />} />
-        <Route path="/men" element={<AllCollectionsPage />} />
-        <Route path="/women" element={<AllCollectionsPage />} />
-        <Route path="/shoes" element={<AllCollectionsPage />} />
-        <Route path="/bags" element={<AllCollectionsPage />} />
-        <Route path="/sale" element={<AllCollectionsPage />} />
-
-        <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
-      </Route>
-    </Routes>
-  );
+                <Route
+                    path="/order-confirmation"
+                    element={<OrderConfirmationPage />}
+                />
+            </Route>
+        </Routes>
+    );
 }
