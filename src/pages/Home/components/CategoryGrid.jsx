@@ -33,7 +33,7 @@ const categories = [
     name: "FOOTWEAR & LUG BOOTS",
     text: "Vibram® treaded lug soles and waterproof calfskins",
     image: shoeimg,
-    route: "/shoes",
+    route: "/footwear",
     accent: false,
     size: "md:col-span-5 md:h-[420px]",
   },
