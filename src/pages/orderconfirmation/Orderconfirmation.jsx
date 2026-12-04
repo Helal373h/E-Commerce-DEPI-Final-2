@@ -156,9 +156,7 @@ function OrderHero({ order }) {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <a href="#tracking" className={primaryBtn}>
-          ◎ VIEW ORDER STATUS
-        </a>
+
 
         <Link to="/collections" className={outlineBtn}>
           CONTINUE SHOPPING →

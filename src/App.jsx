@@ -1,3 +1,4 @@
+
 import "./App.css";
 import { useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
@@ -14,11 +15,9 @@ import CheckOutPage from "./pages/Checkout/checkoutPage";
 export default function App() {
     const loc = useLocation();
 
-    function handleScroll() {
+    useEffect(() => {
         window.scrollTo(0, 0);
-    }
-
-    useEffect(handleScroll, [loc.pathname]);
+    }, [loc.pathname]);
 
     const [cart, setCart] = useState([]);
 
@@ -33,17 +32,10 @@ export default function App() {
             <Route element={<Layout cartCount={cartCount} />}>
                 <Route path="/" element={<HomePage />} />
 
-
                 <Route
                     path="/checkout"
                     element={<CheckOutPage setBagCart={setCart} CART={cart} />}
                 />
-=======
-        <Route
-          path="/checkout"
-          element={<CheckOutPage setBagCart={setCart} />}
-        />
-7f349f3 (Update filters and collections)
 
                 <Route
                     path="/product/:id"
@@ -57,42 +49,13 @@ export default function App() {
                     element={<CartPage cart={cart} setCart={setCart} />}
                 />
 
- HEAD
-                <Route path="/collections" element={<AllCollectionsPage />} />
-                <Route path="/new-arrivals" element={<AllCollectionsPage />} />
-                <Route path="/men" element={<AllCollectionsPage />} />
-                <Route path="/women" element={<AllCollectionsPage />} />
-                <Route path="/shoes" element={<AllCollectionsPage />} />
-                <Route path="/bags" element={<AllCollectionsPage />} />
-                <Route path="/sale" element={<AllCollectionsPage />} />
-=======
-        <Route
-          path="/collections"
-          element={<AllCollectionsPage setCart={setCart} />}
-        />
-
-        <Route
-          path="/new-arrivals"
-          element={<AllCollectionsPage setCart={setCart} />}
-        />
-        <Route path="/men" element={<AllCollectionsPage setCart={setCart} />} />
-        <Route
-          path="/women"
-          element={<AllCollectionsPage setCart={setCart} />}
-        />
-        <Route
-          path="/shoes"
-          element={<AllCollectionsPage setCart={setCart} />}
-        />
-        <Route
-          path="/bags"
-          element={<AllCollectionsPage setCart={setCart} />}
-        />
-        <Route
-          path="/sale"
-          element={<AllCollectionsPage setCart={setCart} />}
-        />
-7f349f3 (Update filters and collections)
+                <Route path="/collections" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/new-arrivals" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/men" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/women" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/footwear" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/bags" element={<AllCollectionsPage setCart={setCart} />} />
+                <Route path="/sale" element={<AllCollectionsPage setCart={setCart} />} />
 
                 <Route
                     path="/order-confirmation"

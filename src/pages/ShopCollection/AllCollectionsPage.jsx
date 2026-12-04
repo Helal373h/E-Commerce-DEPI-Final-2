@@ -204,33 +204,44 @@ export default function AllCollectionsPage({ setCart }) {
   // تحديد المنتجات حسب الرابط
   const baseProducts = useMemo(() => {
     switch (location.pathname) {
+      case "/collections":
+        return PRODUCTS_WITH_GENDER;
+
       case "/men":
-       default:
-  return PRODUCTS_WITH_GENDER.filter(
-    (product) =>
-      product.type === "men" || product.type === "women",
-  );
+        return PRODUCTS_WITH_GENDER.filter(
+          (product) => product.type === "men"
+        );
 
       case "/women":
         return PRODUCTS_WITH_GENDER.filter(
-          (product) => product.gender === "women",
+          (product) => product.type === "women"
         );
 
       case "/new-arrivals":
-        return PRODUCTS_WITH_GENDER.filter((product) => product.isNew === true);
+        return PRODUCTS_WITH_GENDER.filter(
+          (product) => product.isNew === true
+        );
 
       case "/sale":
         return PRODUCTS_WITH_GENDER.filter(
           (product) =>
             product.isSale === true ||
-            Number(product.oldPrice) > Number(product.price),
+            Number(product.oldPrice) > Number(product.price)
         );
+        case "/footwear":
+    return PRODUCTS_WITH_GENDER.filter(
+        (product) => product.category === "Footwear"
 
-      
-        
+    );
+    case "/bags":
+    return PRODUCTS_WITH_GENDER.filter(
+        (product) => product.category === "Accessories"
+    );
+
+      default:
+        return PRODUCTS_WITH_GENDER;
     }
   }, [location.pathname]);
-
   // عناوين الصفحات
   const pageTitles = {
     "/collections": "ALL COLLECTIONS",
@@ -238,6 +249,8 @@ export default function AllCollectionsPage({ setCart }) {
     "/men": "MEN'S COLLECTION",
     "/women": "WOMEN'S COLLECTION",
     "/sale": "SALE",
+    "/footwear": "FOOTWEAR COLLECTION",
+    "/bags": "ACCESSORIES COLLECTION",
   };
 
   const pageTitle = pageTitles[location.pathname] || "ALL COLLECTIONS";
@@ -673,7 +686,6 @@ function handleFilterChange(
                   )
                 );
 
-              case "material":
               case "material":
                 return (
                   String(product.spec || "").toUpperCase() ===
